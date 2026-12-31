@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["ceo", "operator", "analyst"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "defaultModel": { "type": "string", "enum": ["gemini-helium"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "activeWorkspaceId": { "type": "string", "maxLength": 128 },
+        "onboardingComplete": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "theme", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "User-owned organization workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "accent": { "type": "string", "enum": ["teal", "cyan", "emerald"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "accent", "createdAt", "updatedAt"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Autonomous mission orchestrated across the 15 AI departments.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "mode": { "type": "string", "enum": ["standard", "deep", "autonomous", "approval"] },
+        "priority": { "type": "string", "enum": ["normal", "high", "critical"] },
+        "researchDepth": { "type": "string", "enum": ["focused", "standard", "exhaustive"] },
+        "outputFormat": { "type": "string", "enum": ["report", "brief", "technical", "roadmap"] },
+        "status": { "type": "string", "enum": ["planning", "running", "awaiting_approval", "completed", "failed", "cancelled"] },
+        "progress": { "type": "number" },
+        "selectedDepartments": { "type": "array" },
+        "urls": { "type": "array" },
+        "attachmentNames": { "type": "array" },
+        "planSummary": { "type": "string", "maxLength": 4000 },
+        "tasks": { "type": "array" },
+        "logs": { "type": "array" },
+        "finalReport": { "type": "string", "maxLength": 200000 },
+        "qualityScore": { "type": "number" },
+        "qualityNotes": { "type": "string", "maxLength": 4000 },
+        "errorMessage": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "title", "objective", "mode", "priority", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "AgentConfig": {
+      "title": "AgentConfig",
+      "description": "Per-user configuration override for a department agent.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "enabled": { "type": "boolean" },
+        "customInstructions": { "type": "string", "maxLength": 4000 },
+        "outputStyle": { "type": "string", "enum": ["executive", "detailed", "technical", "concise"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "departmentId", "enabled", "customInstructions", "outputStyle", "updatedAt"]
+    },
+    "Workflow": {
+      "title": "Workflow",
+      "description": "Visual multi-agent workflow definition.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "triggerType": { "type": "string", "enum": ["manual", "schedule", "webhook", "event"] },
+        "scheduleLabel": { "type": "string", "maxLength": 120 },
+        "nodes": { "type": "array" },
+        "edges": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "active", "running", "completed", "error"] },
+        "lastRunSummary": { "type": "string", "maxLength": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "name", "nodes", "edges", "status", "createdAt", "updatedAt"]
+    },
+    "KnowledgeDoc": {
+      "title": "KnowledgeDoc",
+      "description": "Indexed knowledge document used for semantic search and RAG.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128 },
+        "collectionName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 120000 },
+        "sourceType": { "type": "string", "enum": ["note", "upload", "url", "mission"] },
+        "tags": { "type": "array" },
+        "charCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "collectionName", "title", "content", "sourceType", "charCount", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Saved deliverable report generated by a mission or department.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128 },
+        "missionId": { "type": "string", "maxLength": 128 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "content": { "type": "string", "maxLength": 250000 },
+        "format": { "type": "string", "enum": ["markdown", "json", "csv", "html"] },
+        "sources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "title", "category", "summary", "content", "format", "createdAt"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Audit log of real platform actions and executions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128 },
+        "actor": { "type": "string", "maxLength": 100 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "action": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["info", "running", "success", "warning", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "actor", "action", "summary", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and UI preferences."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "User-owned organization workspaces."
+    },
+    "/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/Mission" },
+      "description": "Orchestrated missions and their real execution records."
+    },
+    "/agentConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/AgentConfig" },
+      "description": "Per-user department agent configuration overrides."
+    },
+    "/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/Workflow" },
+      "description": "Saved visual multi-agent workflow graphs."
+    },
+    "/knowledgeDocs/{docId}": {
+      "schema": { "$ref": "#/entities/KnowledgeDoc" },
+      "description": "Knowledge base documents for RAG and semantic search."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Generated deliverables and exportable reports."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Audit log of real mission and department events."
+    }
+  }
+}

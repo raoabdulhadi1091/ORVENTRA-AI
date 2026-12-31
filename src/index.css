@@ -1,0 +1,596 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Animated conic border angle custom property */
+@property --ov-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ORVENTRA AI — Enterprise Cloud Light Mode */
+:root {
+  --ov-bg: #F4F7FB;
+  --ov-bg-secondary: #EAEFF7;
+  --ov-surface: #FFFFFF;
+  --ov-surface-elevated: #F8FAFE;
+  --ov-border: rgba(15, 23, 42, 0.10);
+  --ov-border-strong: rgba(37, 99, 235, 0.38);
+  --ov-text: #0B1220;
+  --ov-text-muted: #475569;
+  --ov-text-subtle: #64748B;
+  --ov-accent: #2563EB;
+  --ov-accent-bright: #0891B2;
+  --ov-accent-ink: #FFFFFF;
+  --ov-cyan: #0891B2;
+  --ov-blue: #2563EB;
+  --ov-purple: #7C3AED;
+  --ov-emerald: #059669;
+  --ov-warning: #D97706;
+  --ov-danger: #E11D48;
+  --ov-glass: rgba(255, 255, 255, 0.86);
+  --ov-shadow: 0 14px 36px -18px rgba(15, 23, 42, 0.14);
+  --ov-mint-glow: 0 0 0 1px rgba(37, 99, 235, 0.24), 0 14px 30px -14px rgba(37, 99, 235, 0.28);
+  --ov-track: rgba(15, 23, 42, 0.09);
+  --ov-canvas: #EEF3FA;
+  --ov-canvas-ring: rgba(37, 99, 235, 0.24);
+  --ov-canvas-ring-outer: rgba(124, 58, 237, 0.16);
+  --ov-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ov-ease-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+/* ORVENTRA AI — 2035 Obsidian Intelligence OS Dark Mode */
+.dark {
+  --ov-bg: #020408;
+  --ov-bg-secondary: #060A13;
+  --ov-surface: #0B101C;
+  --ov-surface-elevated: #101726;
+  --ov-border: rgba(186, 214, 255, 0.11);
+  --ov-border-strong: rgba(34, 230, 255, 0.48);
+  --ov-text: #F2F7FF;
+  --ov-text-muted: #93A4BD;
+  --ov-text-subtle: #5C6E8A;
+  --ov-accent: #22E6FF;
+  --ov-accent-bright: #7CE8FF;
+  --ov-accent-ink: #02060D;
+  --ov-cyan: #22E6FF;
+  --ov-blue: #3B82F6;
+  --ov-purple: #7C6BFF;
+  --ov-emerald: #2EE5A8;
+  --ov-warning: #FBBF24;
+  --ov-danger: #FB7185;
+  --ov-glass: rgba(6, 10, 19, 0.72);
+  --ov-shadow: 0 26px 64px -28px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(226, 240, 255, 0.07);
+  --ov-mint-glow: 0 0 36px -10px rgba(34, 230, 255, 0.48);
+  --ov-track: rgba(186, 214, 255, 0.10);
+  --ov-canvas: #04070F;
+  --ov-canvas-ring: rgba(34, 230, 255, 0.24);
+  --ov-canvas-ring-outer: rgba(124, 107, 255, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: var(--ov-bg);
+    color: var(--ov-text);
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Sora', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .font-heading {
+    font-family: 'Sora', 'DM Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ov-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Living atmospheric background mesh */
+.ov-ambient {
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 64%),
+    radial-gradient(ellipse 48% 36% at 92% 90%, rgba(139, 92, 246, 0.11), transparent 64%),
+    radial-gradient(ellipse 40% 30% at 8% 45%, rgba(34, 211, 238, 0.08), transparent 68%);
+}
+
+:root:not(.dark) .ov-ambient {
+  background-image:
+    radial-gradient(ellipse 64% 38% at 50% -8%, rgba(37, 99, 235, 0.08), transparent 64%),
+    radial-gradient(ellipse 46% 32% at 88% 92%, rgba(124, 58, 237, 0.06), transparent 64%);
+}
+
+.ov-ops-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+:root:not(.dark) .ov-ops-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Perspective depth floor grid */
+.ov-perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(62deg) translateY(-18%);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 40%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 40%, #000 0%, transparent 72%);
+  animation: ovGridDrift 22s linear infinite;
+}
+
+@keyframes ovGridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 56px; }
+}
+
+.ov-panel {
+  background: var(--ov-surface);
+  border: 1px solid var(--ov-border);
+  box-shadow: var(--ov-shadow);
+  transition: border-color 0.28s var(--ov-ease-out), box-shadow 0.34s var(--ov-ease-out), transform 0.28s var(--ov-ease-out);
+}
+
+.ov-panel-interactive:hover {
+  border-color: var(--ov-border-strong);
+  box-shadow: 0 26px 60px -28px rgba(34, 230, 255, 0.3), inset 0 1px 0 rgba(226, 240, 255, 0.12), var(--ov-shadow);
+  transform: translateY(-2px);
+}
+
+.ov-panel-elevated {
+  background: var(--ov-surface-elevated);
+  border: 1px solid var(--ov-border);
+}
+
+.ov-glass {
+  background: var(--ov-glass);
+  border: 1px solid var(--ov-border);
+  box-shadow: 0 18px 48px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(226, 240, 255, 0.1);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.ov-glass-panel {
+  background: linear-gradient(155deg, rgba(12, 19, 34, 0.86) 0%, rgba(6, 10, 19, 0.76) 100%);
+  border: 1px solid rgba(186, 214, 255, 0.13);
+  box-shadow: 0 28px 72px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(226, 240, 255, 0.11);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  transition: border-color 0.3s var(--ov-ease-out), box-shadow 0.34s var(--ov-ease-out), transform 0.28s var(--ov-ease-out);
+}
+
+.ov-glass-panel:hover {
+  border-color: rgba(34, 230, 255, 0.36);
+  box-shadow: 0 32px 84px -30px rgba(34, 230, 255, 0.22), inset 0 1px 0 rgba(226, 240, 255, 0.16);
+}
+
+/* Precision architectural corner reticle ticks for hero / command decks */
+.ov-hud-frame {
+  position: relative;
+}
+
+.ov-hud-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(34, 230, 255, 0.65) 14px, transparent 14px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(34, 230, 255, 0.65) 14px, transparent 14px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(124, 107, 255, 0.55) 14px, transparent 14px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(124, 107, 255, 0.55) 14px, transparent 14px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, rgba(124, 107, 255, 0.45) 14px, transparent 14px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(124, 107, 255, 0.45) 14px, transparent 14px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(34, 230, 255, 0.6) 14px, transparent 14px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(34, 230, 255, 0.6) 14px, transparent 14px) 100% 100% / 1px 100% no-repeat;
+  opacity: 0.72;
+}
+
+/* Subtle physical matte glass grain overlay */
+.ov-grain {
+  background-image: radial-gradient(rgba(226, 240, 255, 0.28) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  opacity: 0.032;
+}
+
+/* Hairline horizontal scan accent */
+@keyframes ovScanY {
+  0% { transform: translateY(-100%); opacity: 0; }
+  25% { opacity: 0.55; }
+  75% { opacity: 0.45; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+
+.ov-scanline {
+  animation: ovScanY 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ov-glow-mint {
+  box-shadow: var(--ov-mint-glow);
+}
+
+.ov-status-capsule {
+  background: var(--ov-glass);
+  border: 1px solid var(--ov-border);
+  box-shadow: inset 0 1px 0 rgba(226, 240, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Shimmering headline gradient */
+.ov-gradient-text {
+  background: linear-gradient(115deg, #E0F2FE 0%, #38BDF8 28%, #818CF8 56%, #A78BFA 78%, #22D3EE 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ovTextShimmer 9s ease-in-out infinite;
+}
+
+@keyframes ovTextShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+:root:not(.dark) .ov-gradient-text {
+  background: linear-gradient(120deg, #0B1220 0%, #2563EB 48%, #7C3AED 100%);
+  background-size: 180% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium animated gradient CTA button with light sweep & depth */
+.ov-accent-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #06B6D4 0%, #2563EB 42%, #6366F1 76%, #22D3EE 100%);
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+  color: #F8FAFC;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  box-shadow: 0 8px 28px -12px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.22s var(--ov-ease-out),
+    background-position 0.55s var(--ov-ease-out),
+    box-shadow 0.32s var(--ov-ease-out),
+    border-color 0.25s ease;
+}
+
+.ov-accent-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ov-ease-out);
+  pointer-events: none;
+}
+
+.ov-accent-btn:hover {
+  background-position: 100% 50%;
+  border-color: rgba(186, 230, 253, 0.65);
+  box-shadow:
+    0 12px 34px -8px rgba(56, 189, 248, 0.62),
+    0 0 0 1px rgba(56, 189, 248, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transform: translateY(-1px);
+}
+
+.ov-accent-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.ov-accent-btn:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.ov-accent-btn svg:last-child {
+  transition: transform 0.26s var(--ov-ease-spring);
+}
+
+.ov-accent-btn:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+/* Secondary luminous button */
+.ov-ghost-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.24s var(--ov-ease-out),
+    background-color 0.24s var(--ov-ease-out),
+    color 0.22s ease,
+    box-shadow 0.28s var(--ov-ease-out),
+    transform 0.2s var(--ov-ease-out);
+}
+
+.ov-ghost-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.10), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.ov-ghost-btn:hover {
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow: 0 8px 26px -14px rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
+.ov-ghost-btn:hover::before {
+  opacity: 1;
+}
+
+.ov-ghost-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Animated rotating border beam */
+.ov-border-beam {
+  position: relative;
+}
+
+.ov-border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--ov-angle),
+    transparent 0deg,
+    rgba(34, 211, 238, 0.72) 55deg,
+    rgba(59, 130, 246, 0.55) 110deg,
+    rgba(139, 92, 246, 0.78) 160deg,
+    transparent 215deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: ovBorderSpin 6.5s linear infinite;
+  opacity: 0.72;
+}
+
+@keyframes ovBorderSpin {
+  to { --ov-angle: 360deg; }
+}
+
+.ov-gradient-border {
+  position: relative;
+}
+
+.ov-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.48), rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.42));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  transition: opacity 0.28s ease;
+}
+
+.ov-gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* Input focus luminous aura */
+.ov-input-glow {
+  transition: border-color 0.22s ease, box-shadow 0.26s ease, background-color 0.22s ease;
+}
+
+.ov-input-glow:focus {
+  border-color: var(--ov-accent) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 0 22px -6px rgba(56, 189, 248, 0.45);
+  outline: none;
+}
+
+/* 3D Showcase Flip & Perspective helpers */
+.ov-perspective {
+  perspective: 1200px;
+}
+
+.ov-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.ov-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ov-rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Ambient multi-layer atmospheric drift */
+@keyframes ovDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-18px, 20px, 0) scale(0.97);
+  }
+}
+
+.ov-drift {
+  animation: ovDrift 18s ease-in-out infinite;
+}
+
+@keyframes ovDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34px, 26px, 0) scale(1.09);
+  }
+}
+
+.ov-drift-slow {
+  animation: ovDriftSlow 25s ease-in-out infinite;
+}
+
+@keyframes ovBeamSweep {
+  0% {
+    transform: translate3d(-120%, -18%, 0) rotate(-24deg);
+    opacity: 0;
+  }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.35; }
+  100% {
+    transform: translate3d(180%, 18%, 0) rotate(-24deg);
+    opacity: 0;
+  }
+}
+
+.ov-light-beam {
+  animation: ovBeamSweep 14s ease-in-out infinite;
+}
+
+@keyframes ovPulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.ov-pulse-ring {
+  animation: ovPulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes ovDashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.ov-dash-flow {
+  animation: ovDashFlow 2.2s linear infinite;
+}
+
+@keyframes ovKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.ov-ken-burns {
+  animation: ovKenBurns 26s ease-in-out infinite;
+}
+
+@keyframes ovShimmerBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.ov-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: ovShimmerBar 2.8s ease-in-out infinite;
+}
+
+.ov-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ov-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ov-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.24);
+  border-radius: 9999px;
+}
+
+.ov-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.52);
+}
+
+:root:not(.dark) .ov-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.22);
+}
+
+:root:not(.dark) .ov-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1220 !important;
+  }
+}

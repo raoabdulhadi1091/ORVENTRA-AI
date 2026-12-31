@@ -1,0 +1,6 @@
+{
+  "name": "ORVENTRA AI",
+  "description": "One Intelligence. Multiple Agents. Limitless Execution. An autonomous multi-agent intelligence operating system with 15 specialized AI departments, Master Orchestrator, live workflows, deep research, data lab, document intelligence, and project builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
