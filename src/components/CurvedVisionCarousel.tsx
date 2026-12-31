@@ -31,7 +31,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Replace disconnected prompt tabs with a coordinated workspace where one objective spawns parallel specialist waves.',
     metricLabel: 'Coordinator + 15 Departments',
-    accent: '#22E6FF',
+    accent: '#A855F7',
     icon: Cpu,
     highlights: ['Dependency-ordered task graphs', 'Live SSE execution streams'],
   },
@@ -42,7 +42,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Retrieve up-to-date facts, analyze submitted URLs, and assemble citation-backed briefs ready for decision-makers.',
     metricLabel: 'Search & URL Extraction',
-    accent: '#38BDF8',
+    accent: '#F0EBEB',
     icon: Globe2,
     highlights: ['Structured source notes', 'Quota-safe model routing'],
   },
@@ -53,7 +53,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Upload PDFs, reports, and CSV/XLSX files to extract key findings, structured tables, and executive syntheses.',
     metricLabel: 'PDF · OCR · Spreadsheets',
-    accent: '#7C6BFF',
+    accent: '#7C3AED',
     icon: FileText,
     highlights: ['Workspace knowledge persistence', 'Statistical dataset profiling'],
   },
@@ -64,7 +64,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Pause execution in Approval mode so operators inspect planned specialist actions before approving or halting runs.',
     metricLabel: 'Interactive Approval Center',
-    accent: '#2EE5A8',
+    accent: '#7DD99A',
     icon: ShieldCheck,
     highlights: ['Explicit plan sign-off', 'Auditable workspace activity'],
   },
@@ -75,7 +75,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Measure actual task latency, estimated token usage, and completion health computed directly from stored mission records.',
     metricLabel: 'Zero Placeholder Metrics',
-    accent: '#60A5FA',
+    accent: '#C4B5FD',
     icon: Gauge,
     highlights: ['Per-stage duration tracking', 'Reference cost estimates'],
   },
@@ -86,7 +86,7 @@ const VISION_SLIDES: VisionSlide[] = [
     summary:
       'Persistent multi-workspace accounts sync missions, reports, workflows, and department configurations in real time.',
     metricLabel: 'Firebase Auth & Firestore',
-    accent: '#A78BFA',
+    accent: '#B794F6',
     icon: Eye,
     highlights: ['Workspace isolation', 'Custom agent configuration'],
   },
@@ -175,47 +175,46 @@ export function CurvedVisionCarousel() {
                 transition={OV_SPRING}
                 style={{
                   zIndex: 30 - abs * 10,
-                  borderColor: isCenter ? `${slide.accent}66` : 'rgba(186,214,255,0.14)',
+                  borderColor: isCenter ? `${slide.accent}52` : 'rgba(255,255,255,0.09)',
                   boxShadow: isCenter
-                    ? `0 28px 70px -24px ${slide.accent}52, inset 0 1px 0 rgba(255,255,255,0.14)`
-                    : '0 22px 54px -26px rgba(0,0,0,0.9)',
+                    ? `0 28px 70px -24px ${slide.accent}28, 0 24px 60px -26px rgba(0,0,0,0.96), inset 0 1px 0 rgba(255,255,255,0.10)`
+                    : '0 22px 54px -26px rgba(0,0,0,0.94)',
                 }}
-                className="group absolute w-[285px] sm:w-[330px] h-[310px] sm:h-[328px] rounded-3xl bg-[#070D19]/90 border p-6 sm:p-7 text-left flex flex-col justify-between backdrop-blur-xl cursor-pointer overflow-hidden will-change-transform"
+                className="group absolute w-[285px] sm:w-[330px] h-[310px] sm:h-[328px] rounded-2xl bg-[#020107]/97 border p-6 sm:p-7 text-left flex flex-col justify-between cursor-pointer overflow-hidden will-change-transform"
               >
                 {/* Soft internal gradient aura */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-20 -right-16 w-48 h-48 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity"
+                  className="pointer-events-none absolute -top-20 -right-16 w-48 h-48 rounded-full blur-3xl opacity-12 group-hover:opacity-22 transition-opacity"
                   style={{ backgroundColor: slide.accent }}
                 />
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center border border-white/10 transition-transform duration-300 group-hover:scale-110"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border border-[rgba(255,255,255,0.12)] transition-transform duration-300 group-hover:scale-105"
                       style={{
                         backgroundColor: `${slide.accent}1A`,
                         color: slide.accent,
-                        boxShadow: isCenter ? `0 0 24px -8px ${slide.accent}88` : undefined,
                       }}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#93A4BD] uppercase">
+                    <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#9E90A8] uppercase">
                       {slide.chapter}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-[19px] font-semibold text-[#F2F7FF] leading-snug tracking-tight">
+                  <h3 className="font-display text-lg sm:text-[19px] font-semibold text-[#F0EBEB] leading-snug tracking-tight">
                     {slide.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#93A4BD] mt-2.5 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#9E90A8] mt-2.5 leading-relaxed">
                     {slide.summary}
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-[rgba(186,214,255,0.10)] space-y-2">
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#CBD5E1]">
+                <div className="relative z-10 pt-4 border-t border-[rgba(255,255,255,0.10)] space-y-2">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#F0EBEB]">
                     {slide.highlights.map((h) => (
                       <span key={h} className="inline-flex items-center gap-1.5">
                         <span
@@ -246,7 +245,7 @@ export function CurvedVisionCarousel() {
           type="button"
           onClick={() => shift(-1)}
           aria-label="Previous vision card"
-          className="h-9 w-9 rounded-full bg-[#09101E]/85 border border-[rgba(186,214,255,0.18)] flex items-center justify-center text-[#93A4BD] hover:text-[#F2F7FF] hover:border-[#22E6FF]/60 transition-colors cursor-pointer"
+          className="h-9 w-9 rounded-full bg-[#020107] border border-white/[0.11] flex items-center justify-center text-[#9E90A8] hover:text-[#F4F1F8] hover:border-[#A855F7]/50 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -262,7 +261,7 @@ export function CurvedVisionCarousel() {
                 onClick={() => setActive(idx)}
                 animate={{
                   width: isCurrent ? 26 : 8,
-                  backgroundColor: isCurrent ? s.accent : 'rgba(186,214,255,0.22)',
+                  backgroundColor: isCurrent ? s.accent : 'rgba(255,255,255,0.22)',
                 }}
                 transition={{ duration: 0.25, ease: OV_EASE }}
                 className="h-2 rounded-full cursor-pointer"
@@ -275,7 +274,7 @@ export function CurvedVisionCarousel() {
           type="button"
           onClick={() => shift(1)}
           aria-label="Next vision card"
-          className="h-9 w-9 rounded-full bg-[#09101E]/85 border border-[rgba(186,214,255,0.18)] flex items-center justify-center text-[#93A4BD] hover:text-[#F2F7FF] hover:border-[#22E6FF]/60 transition-colors cursor-pointer"
+          className="h-9 w-9 rounded-full bg-[#020107] border border-white/[0.11] flex items-center justify-center text-[#9E90A8] hover:text-[#F4F1F8] hover:border-[#A855F7]/50 transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

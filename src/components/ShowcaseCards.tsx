@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { RotateCw } from 'lucide-react';
 import { OV_EASE } from './MotionSystem';
 
@@ -18,9 +18,9 @@ export interface TiltCardProps {
 export function TiltCard({
   children,
   className = '',
-  glowColor = 'rgba(56, 189, 248, 0.18)',
-  borderGlow = 'rgba(56, 189, 248, 0.6)',
-  maxTilt = 6.5,
+  glowColor = 'rgba(168, 85, 247, 0.14)',
+  borderGlow = 'rgba(192, 132, 252, 0.54)',
+  maxTilt = 4.5,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
@@ -37,15 +37,15 @@ export function TiltCard({
 
   const sheenBg = useTransform(
     [mx, my],
-    ([x, y]) => `radial-gradient(360px circle at ${x}% ${y}%, ${glowColor}, transparent 60%)`
+    ([x, y]) => `radial-gradient(380px circle at ${x}% ${y}%, ${glowColor}, transparent 62%)`
   );
   const borderBg = useTransform(
     [mx, my],
-    ([x, y]) => `radial-gradient(260px circle at ${x}% ${y}%, ${borderGlow}, transparent 64%)`
+    ([x, y]) => `radial-gradient(280px circle at ${x}% ${y}%, ${borderGlow}, transparent 66%)`
   );
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType === 'touch') return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -75,8 +75,8 @@ export function TiltCard({
         rotateY: ry,
         transformPerspective: 1050,
       }}
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.25, ease: OV_EASE }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.34, ease: OV_EASE }}
       className={`relative rounded-2xl will-change-transform ${className}`}
     >
       {/* Dynamic border edge illumination */}
@@ -136,36 +136,30 @@ export function FlipShowcaseCard({
         aria-pressed={flipped}
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ type: 'spring', stiffness: 190, damping: 22, mass: 0.9 }}
-        className="group relative w-full h-full text-left cursor-pointer ov-preserve-3d rounded-2xl focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+        className="group relative w-full h-full text-left cursor-pointer ov-preserve-3d rounded-2xl focus-visible:outline-2 focus-visible:outline-[#A855F7]"
       >
         {/* Front Face */}
-        <div className="ov-backface-hidden absolute inset-0 rounded-2xl bg-[#0C1220]/90 border border-[rgba(148,179,235,0.14)] p-6 flex flex-col justify-between backdrop-blur-md shadow-[0_18px_46px_-26px_rgba(0,0,0,0.9)] overflow-hidden">
-          {/* Corner luminous connection node */}
-          <span
-            aria-hidden="true"
-            className="absolute top-3.5 right-3.5 w-1.5 h-1.5 rounded-full opacity-55 group-hover:opacity-100 transition-opacity"
-            style={{ backgroundColor: accent, boxShadow: `0 0 10px ${accent}` }}
-          />
+        <div className="ov-backface-hidden absolute inset-0 rounded-2xl bg-[rgba(3,2,8,0.88)] backdrop-blur-xl border border-white/[0.095] group-hover:border-[#A855F7]/38 p-6 flex flex-col justify-between shadow-[0_20px_52px_-24px_rgba(0,0,0,0.95),0_12px_32px_-24px_rgba(79,27,226,0.18)] overflow-hidden transition-colors">
           <div className="flex items-start justify-between gap-4">
             <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 transition-transform duration-300 ease-[cubic-bezier(0.22,1.32,0.36,1)] group-hover:scale-110 group-hover:-rotate-3"
-              style={{ backgroundColor: `${accent}18`, color: accent, boxShadow: `0 0 24px -8px ${accent}66` }}
+              className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/[0.12] transition-transform duration-300 group-hover:scale-105"
+              style={{ backgroundColor: `${accent}20`, color: accent }}
             >
               {icon}
             </div>
-            <span className="font-mono-tech text-xs text-[#64748B] pr-4 group-hover:text-[#94A3B8] transition-colors">
+            <span className="font-mono-tech text-xs text-[#6F627A] group-hover:text-[#9E90A8] transition-colors">
               {index}
             </span>
           </div>
 
-          <div className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5">
-            <h3 className="font-display text-lg font-semibold text-[#F1F5F9] tracking-tight">
+          <div className="relative z-10">
+            <h3 className="font-display text-lg font-semibold text-[#F0EBEB] tracking-tight">
               {title}
             </h3>
-            <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed">{subtitle}</p>
+            <p className="text-sm text-[#9E90A8] mt-2 leading-relaxed">{subtitle}</p>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#64748B] group-hover:text-[#CBD5E1] pt-3 border-t border-[rgba(148,179,235,0.10)] transition-colors">
+          <div className="flex items-center justify-between text-xs text-[#6F627A] group-hover:text-[#F0EBEB] pt-3 border-t border-white/[0.08] transition-colors">
             <span>{interactionHint}</span>
             <RotateCw
               className="w-3.5 h-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-180"
@@ -176,22 +170,22 @@ export function FlipShowcaseCard({
 
         {/* Back Face */}
         <div
-          className="ov-backface-hidden ov-rotate-y-180 absolute inset-0 rounded-2xl bg-[#0F172A]/95 border p-6 flex flex-col justify-between backdrop-blur-md shadow-[0_22px_52px_-24px_rgba(0,0,0,0.95)]"
-          style={{ borderColor: `${accent}66`, boxShadow: `inset 0 0 36px -22px ${accent}55` }}
+          className="ov-backface-hidden ov-rotate-y-180 absolute inset-0 rounded-2xl bg-[#030208]/97 backdrop-blur-xl border p-6 flex flex-col justify-between shadow-[0_24px_56px_-22px_rgba(0,0,0,0.96),0_12px_34px_-22px_rgba(79,27,226,0.24)]"
+          style={{ borderColor: `${accent}50` }}
         >
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold tracking-wide" style={{ color: accent }}>
                 {title}
               </span>
-              <span className="font-mono-tech text-[11px] text-[#64748B]">{index}</span>
+              <span className="font-mono-tech text-[11px] text-[#6F627A]">{index}</span>
             </div>
-            <p className="text-xs text-[#CBD5E1] leading-relaxed">{backSummary}</p>
+            <p className="text-xs text-[#F0EBEB] leading-relaxed">{backSummary}</p>
             <ul className="mt-4 space-y-1.5">
               {capabilities.map((cap, ci) => (
                 <li
                   key={cap}
-                  className="text-xs text-[#94A3B8] flex items-center gap-2 transition-all duration-300"
+                  className="text-xs text-[#9E90A8] flex items-center gap-2 transition-all duration-300"
                   style={{
                     transitionDelay: flipped ? `${80 + ci * 45}ms` : '0ms',
                     opacity: flipped ? 1 : 0,
@@ -200,7 +194,7 @@ export function FlipShowcaseCard({
                 >
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: accent, boxShadow: `0 0 8px ${accent}` }}
+                    style={{ backgroundColor: accent }}
                     aria-hidden="true"
                   />
                   <span>{cap}</span>
@@ -208,7 +202,7 @@ export function FlipShowcaseCard({
               ))}
             </ul>
           </div>
-          <div className="text-[11px] text-[#64748B] flex items-center justify-between pt-2 border-t border-white/10">
+          <div className="text-[11px] text-[#6F627A] flex items-center justify-between pt-2 border-t border-white/[0.08]">
             <span>Flip back</span>
             <RotateCw className="w-3 h-3" style={{ color: accent }} />
           </div>
@@ -222,41 +216,51 @@ export function ScrollReveal({
   children,
   className = '',
   delay = 0,
-  y = 26,
+  y = 42,
   variant = 'rise',
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
-  variant?: 'rise' | 'depth' | 'mask' | 'left' | 'right';
+  variant?: 'rise' | 'depth' | 'mask' | 'left' | 'right' | 'settle';
 }) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   const initial =
     variant === 'depth'
-      ? { opacity: 0, y, scale: 0.94, filter: 'blur(4px)' }
-      : variant === 'mask'
-        ? { opacity: 0, clipPath: 'inset(0 0 18% 0)', y: 16 }
-        : variant === 'left'
-          ? { opacity: 0, x: -28 }
-          : variant === 'right'
-            ? { opacity: 0, x: 28 }
-            : { opacity: 0, y };
+      ? { opacity: 0, y: Math.max(y, 44), scale: 0.94, filter: 'blur(9px)' }
+      : variant === 'settle'
+        ? { opacity: 0, y: Math.max(y, 44), rotate: -1.4, scale: 0.96, filter: 'blur(7px)' }
+        : variant === 'mask'
+          ? { opacity: 0, clipPath: 'inset(0 0 22% 0)', y: 24, filter: 'blur(6px)' }
+          : variant === 'left'
+            ? { opacity: 0, x: -42, filter: 'blur(7px)' }
+            : variant === 'right'
+              ? { opacity: 0, x: 42, filter: 'blur(7px)' }
+              : { opacity: 0, y: Math.max(y, 42), filter: 'blur(8px)' };
 
   const target =
     variant === 'depth'
       ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
-      : variant === 'mask'
-        ? { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }
-        : variant === 'left' || variant === 'right'
-          ? { opacity: 1, x: 0 }
-          : { opacity: 1, y: 0 };
+      : variant === 'settle'
+        ? { opacity: 1, y: 0, rotate: 0, scale: 1, filter: 'blur(0px)' }
+        : variant === 'mask'
+          ? { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0, filter: 'blur(0px)' }
+          : variant === 'left' || variant === 'right'
+            ? { opacity: 1, x: 0, filter: 'blur(0px)' }
+            : { opacity: 1, y: 0, filter: 'blur(0px)' };
 
   return (
     <motion.div
       initial={initial}
       whileInView={target}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.62, delay, ease: OV_EASE }}
+      viewport={{ once: true, amount: 0.08, margin: '0px 0px -32px 0px' }}
+      transition={{ duration: 0.78, delay, ease: OV_EASE }}
       className={className}
     >
       {children}

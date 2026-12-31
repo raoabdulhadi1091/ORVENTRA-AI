@@ -87,9 +87,9 @@ export function OnboardingModal({
             <div className="grid grid-cols-3 gap-2.5">
               {(
                 [
-                  { id: 'teal', label: 'Cyan Pulse', color: '#38BDF8' },
-                  { id: 'cyan', label: 'Electric Blue', color: '#3B82F6' },
-                  { id: 'emerald', label: 'Neural Violet', color: '#8B5CF6' },
+                  { id: 'teal', label: 'Antique Bronze', color: '#A855F7' },
+                  { id: 'cyan', label: 'Champagne Gold', color: '#F0EBEB' },
+                  { id: 'emerald', label: 'Royal Plum', color: '#8D6383' },
                 ] as const
               ).map((opt) => (
                 <button

@@ -50,62 +50,47 @@ export function BootScreen({
   const pct = Math.max(14, Math.round((readyCount / checks.length) * 100));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020408] text-[#F2F7FF] overflow-hidden">
-      <NeuralBackground enabled isDark intensity="subtle" showGrid showBeams />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#010104] text-[#F4F1F8] overflow-hidden">
+      <NeuralBackground enabled isDark intensity="subtle" showGrid={false} showBeams={false} />
       <div className="ov-grain fixed inset-0 pointer-events-none z-0" aria-hidden="true" />
 
       <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.96 }}
+        initial={{ opacity: 0, y: 18, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: OV_EASE }}
-        className="relative z-10 max-w-md w-full mx-6 p-8 rounded-3xl ov-hud-frame ov-border-beam bg-[#060A13]/82 border border-[rgba(186,214,255,0.14)] shadow-[0_32px_90px_-28px_rgba(0,0,0,0.95)] backdrop-blur-2xl overflow-hidden"
+        transition={{ duration: 0.42, ease: OV_EASE }}
+        className="relative z-10 max-w-md w-full mx-6 p-8 rounded-2xl bg-[#030208]/97 border border-white/[0.10] shadow-[0_32px_90px_-28px_rgba(0,0,0,0.98)] backdrop-blur-xl overflow-hidden"
       >
-        {/* Subtle vertical scan line */}
-        <div
-          aria-hidden="true"
-          className="ov-scanline pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-[#22E6FF]/10 to-transparent"
-        />
-
         <div className="flex flex-col items-center text-center mb-8 relative z-10">
           <div className="relative mb-5 flex items-center justify-center">
             <motion.div
               aria-hidden="true"
               animate={{ rotate: 360 }}
-              transition={{ duration: 8.5, repeat: Infinity, ease: 'linear' }}
-              className="absolute -inset-3.5 rounded-full border border-dashed border-[#22E6FF]/40"
-            >
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#22E6FF] shadow-[0_0_12px_#22E6FF]" />
-            </motion.div>
+              transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+              className="absolute -inset-3 rounded-full border border-[#A855F7]/30"
+            />
             <motion.div
               aria-hidden="true"
               animate={{ rotate: -360 }}
-              transition={{ duration: 13, repeat: Infinity, ease: 'linear' }}
-              className="absolute -inset-6 rounded-full border border-[#7C6BFF]/26"
-            >
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#7C6BFF] shadow-[0_0_10px_#7C6BFF]" />
-            </motion.div>
-            <motion.div
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <OrventraLogo size={54} showWordmark={false} />
-            </motion.div>
+              transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+              className="absolute -inset-5 rounded-full border border-[rgba(255,255,255,0.12)]"
+            />
+            <OrventraLogo size={54} showWordmark={false} />
           </div>
-          <h1 className="font-display text-2xl font-semibold tracking-[0.2em] text-[#F2F7FF]">
+          <h1 className="font-display text-2xl font-semibold tracking-[0.2em] text-[#F0EBEB]">
             ORVENTRA AI
           </h1>
-          <p className="text-[11px] tracking-[0.22em] text-[#22E6FF] mt-2 font-mono-tech uppercase">
+          <p className="text-[11px] tracking-[0.22em] text-[#A855F7] mt-2 font-mono-tech uppercase">
             Initializing intelligence OS
           </p>
         </div>
 
-        {/* Animated Boot Progress Rail */}
-        <div className="h-[2px] w-full bg-[rgba(186,214,255,0.10)] rounded-full overflow-hidden mb-6">
+        {/* Clean Progress Rail */}
+        <div className="h-[2px] w-full bg-[rgba(255,255,255,0.10)] rounded-full overflow-hidden mb-6">
           <motion.div
             initial={{ width: '8%' }}
             animate={{ width: `${pct}%` }}
             transition={{ duration: 0.45, ease: OV_EASE }}
-            className="h-full bg-gradient-to-r from-[#22E6FF] via-[#3B82F6] to-[#7C6BFF] shadow-[0_0_12px_rgba(34,230,255,0.85)]"
+            className="h-full bg-gradient-to-r from-[#44384E] via-[#A855F7] to-[#F0EBEB]"
           />
         </div>
 
@@ -113,24 +98,24 @@ export function BootScreen({
           {checks.map((item, i) => (
             <motion.div
               key={item.label}
-              initial={{ opacity: 0, x: -10 }}
+              initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: 0.08 + i * 0.06, ease: OV_EASE }}
+              transition={{ duration: 0.32, delay: 0.06 + i * 0.05, ease: OV_EASE }}
               className="flex items-center justify-between gap-4 text-xs"
             >
-              <div className="flex items-center gap-2.5 text-[#F2F7FF]/90">
+              <div className="flex items-center gap-2.5 text-[#F0EBEB]/90">
                 {item.state === 'loading' && (
-                  <Loader2 className="w-3.5 h-3.5 text-[#22E6FF] animate-spin shrink-0" />
+                  <Loader2 className="w-3.5 h-3.5 text-[#A855F7] animate-spin shrink-0" />
                 )}
                 {item.state === 'ready' && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2EE5A8] shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7DD99A] shrink-0" />
                 )}
                 {(item.state === 'warn' || item.state === 'error') && (
-                  <AlertCircle className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-[#E8B464] shrink-0" />
                 )}
                 <span>{item.label}</span>
               </div>
-              <span className="text-[#93A4BD] font-mono-tech text-[11px] truncate max-w-[175px]">
+              <span className="text-[#9E90A8] font-mono-tech text-[11px] truncate max-w-[175px]">
                 {item.detail}
               </span>
             </motion.div>

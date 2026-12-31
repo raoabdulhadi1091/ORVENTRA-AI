@@ -145,7 +145,7 @@ export function KnowledgeBaseView({
             type="button"
             disabled={searching || !queryText.trim()}
             onClick={() => void runSearch()}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-55"
+            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-55"
           >
             {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Database className="w-4 h-4" />}
             Query Memory
@@ -235,7 +235,7 @@ export function KnowledgeBaseView({
           <button
             type="submit"
             disabled={adding}
-            className="w-full h-10 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="w-full h-10 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
             {adding ? 'Indexing...' : 'Index Document'}

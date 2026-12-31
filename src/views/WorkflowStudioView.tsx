@@ -361,7 +361,7 @@ export function WorkflowStudioView({
             type="button"
             disabled={running}
             onClick={() => void handleRun()}
-            className="h-9 px-4 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-55"
+            className="h-9 px-4 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-55"
           >
             {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
             {running ? 'Running...' : 'Run Pipeline'}
@@ -373,14 +373,14 @@ export function WorkflowStudioView({
         <div
           className={`p-4 rounded-2xl border text-xs space-y-1.5 ${
             validation.valid
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+              ? 'bg-[#7DD99A]/12 border-[#7DD99A]/35 text-[#CFF5DA]'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
           }`}
         >
           <div className="flex items-center justify-between gap-2 font-semibold">
             <span className="inline-flex items-center gap-1.5">
               {validation.valid ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#7DD99A]" />
               ) : (
                 <AlertCircle className="w-4 h-4 text-rose-400" />
               )}
@@ -405,7 +405,7 @@ export function WorkflowStudioView({
             </div>
           ))}
           {validation.valid && validation.executionOrder.length > 0 && (
-            <div className="font-mono-tech text-[11px] text-emerald-200/80">
+            <div className="font-mono-tech text-[11px] text-[#CFF5DA]/80">
               Order: {validation.executionOrder.map((id) => nodes.find((n) => n.id === id)?.label || id).join(' → ')}
             </div>
           )}
@@ -456,14 +456,14 @@ export function WorkflowStudioView({
 
       {/* Canvas + Inspector */}
       <div className="grid xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-8 ov-panel rounded-3xl overflow-hidden bg-[#060B14]">
-          <div className="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-xs text-[#8291A5]">
+        <div className="xl:col-span-8 ov-panel rounded-3xl overflow-hidden bg-[#010104]">
+          <div className="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-xs text-[#9E90A8]">
             <span>Drag nodes to arrange · Click Connect to link edges</span>
             {connectFrom && (
               <button
                 type="button"
                 onClick={() => setConnectFrom(null)}
-                className="text-[#38BDF8] cursor-pointer"
+                className="text-[#A855F7] cursor-pointer"
               >
                 Click target node (Cancel)
               </button>
@@ -476,7 +476,7 @@ export function WorkflowStudioView({
             onPointerLeave={() => setDraggingId(null)}
             style={{
               backgroundImage:
-                'radial-gradient(rgba(130,145,165,0.16) 1px, transparent 1px)',
+                'radial-gradient(rgba(158,144,168,0.16) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
           >
@@ -496,7 +496,7 @@ export function WorkflowStudioView({
                     key={edge.id}
                     d={`M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`}
                     fill="none"
-                    stroke={active ? '#38BDF8' : 'rgba(56, 189, 248, 0.28)'}
+                    stroke={active ? '#A855F7' : 'rgba(124,58,237, 0.28)'}
                     strokeWidth={active ? 2.5 : 1.5}
                   />
                 );
@@ -512,25 +512,25 @@ export function WorkflowStudioView({
                   onPointerDown={() => setDraggingId(node.id)}
                   onClick={() => handleNodeClick(node.id)}
                   style={{ left: node.x, top: node.y }}
-                  className={`absolute w-[170px] rounded-xl p-3 bg-[#0D1622] border transition-shadow cursor-grab active:cursor-grabbing ${
+                  className={`absolute w-[170px] rounded-xl p-3 bg-[#030208] border transition-shadow cursor-grab active:cursor-grabbing ${
                     isSelected
-                      ? 'border-[#38BDF8] shadow-lg shadow-[#38BDF8]/15'
+                      ? 'border-[#A855F7] shadow-lg shadow-[#A855F7]/15'
                       : connectFrom === node.id
-                        ? 'border-[#438DFF]'
+                        ? 'border-[#C4B5FD]'
                         : 'border-white/15 hover:border-white/30'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono-tech uppercase text-[#8291A5]">
-                    <span style={{ color: dept?.accentHex || '#38BDF8' }}>{node.type}</span>
-                    {node.status === 'running' && <Loader2 className="w-3 h-3 animate-spin text-[#438DFF]" />}
-                    {node.status === 'completed' && <CheckCircle2 className="w-3 h-3 text-[#34D399]" />}
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono-tech uppercase text-[#9E90A8]">
+                    <span style={{ color: dept?.accentHex || '#A855F7' }}>{node.type}</span>
+                    {node.status === 'running' && <Loader2 className="w-3 h-3 animate-spin text-[#C4B5FD]" />}
+                    {node.status === 'completed' && <CheckCircle2 className="w-3 h-3 text-[#7DD99A]" />}
                     {node.status === 'failed' && <AlertCircle className="w-3 h-3 text-rose-400" />}
                   </div>
                   <div className="text-xs font-semibold text-[#F4F8FF] truncate mt-1">
                     {node.label}
                   </div>
                   {dept && (
-                    <div className="text-[10px] text-[#8291A5] truncate mt-0.5">{dept.shortName}</div>
+                    <div className="text-[10px] text-[#9E90A8] truncate mt-0.5">{dept.shortName}</div>
                   )}
                 </div>
               );

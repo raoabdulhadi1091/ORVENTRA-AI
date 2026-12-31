@@ -564,14 +564,14 @@ function OrventraApp() {
 
   if (!user.emailVerified) {
     return (
-      <div className="min-h-screen bg-[#04060B] text-[#F1F5F9] flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-2xl bg-[#0C1220] border border-[rgba(148,179,235,0.16)] p-8 text-center space-y-5">
+      <div className="min-h-screen bg-[#010104] text-[#F4F1F8] flex items-center justify-center p-6">
+        <div className="max-w-md w-full rounded-2xl ov-glass-panel p-8 text-center space-y-5">
           <div className="flex justify-center">
             <OrventraLogo size={42} showWordmark={false} />
           </div>
           <h1 className="font-display text-xl font-semibold">Verify your email</h1>
-          <p className="text-sm text-[#94A3B8] leading-relaxed">
-            We sent a verification link to <span className="text-[#F1F5F9] font-medium">{user.email}</span>.
+          <p className="text-sm text-[#9E90A8] leading-relaxed">
+            We sent a verification link to <span className="text-[#F0EBEB] font-medium">{user.email}</span>.
             Firestore security rules require a verified email before opening your workspace.
           </p>
           <div className="space-y-2.5 pt-2">
@@ -603,14 +603,14 @@ function OrventraApp() {
                   setResendingVerify(false);
                 }
               }}
-              className="w-full h-10 rounded-xl bg-[#111A2E] border border-[rgba(148,179,235,0.16)] text-xs font-medium text-[#CBD5E1] hover:text-white cursor-pointer disabled:opacity-50"
+              className="w-full h-10 rounded-xl bg-[#030208] border border-[rgba(255,255,255,0.14)] text-xs font-medium text-[#C7BCB6] hover:text-white cursor-pointer disabled:opacity-50"
             >
               {resendingVerify ? 'Sending...' : 'Resend verification email'}
             </button>
             <button
               type="button"
               onClick={() => void signOut(auth)}
-              className="text-xs text-[#64748B] hover:text-[#FB7185] cursor-pointer pt-1"
+              className="text-xs text-[#6F627A] hover:text-[#E67D84] cursor-pointer pt-1"
             >
               Sign out
             </button>
@@ -705,7 +705,7 @@ function OrventraApp() {
                 <motion.span
                   layoutId={expanded ? 'sidebarActivePillExpanded' : 'sidebarActivePillCompact'}
                   transition={OV_SPRING}
-                  className="absolute inset-0 rounded-lg bg-[var(--ov-accent)]/12 border border-[var(--ov-border-strong)] shadow-[0_0_20px_-10px_rgba(56,189,248,0.55)]"
+                  className="absolute inset-0 rounded-lg bg-[var(--ov-accent)]/12 border border-[var(--ov-border-strong)] shadow-[0_0_20px_-10px_rgba(124,58,237,0.55)]"
                 />
               )}
               <Icon
@@ -840,39 +840,45 @@ function OrventraApp() {
             API
           </button>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.93 }}
             onClick={() => setSearchOpen(true)}
             className="h-8 w-8 rounded-lg bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] flex items-center justify-center text-[var(--ov-text-muted)] hover:text-[var(--ov-accent)] hover:border-[var(--ov-border-strong)] transition-colors cursor-pointer"
             aria-label="Global search"
             title="Search (⌘K)"
           >
             <Search className="w-3.5 h-3.5" />
-          </button>
+          </motion.button>
 
           <div className="relative">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.93 }}
               onClick={() => setNotifOpen((o) => !o)}
               className="h-8 w-8 rounded-lg bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] flex items-center justify-center text-[var(--ov-text-muted)] hover:text-[var(--ov-accent)] hover:border-[var(--ov-border-strong)] transition-colors cursor-pointer"
               aria-label="Notifications"
             >
               <Bell className="w-3.5 h-3.5" />
-            </button>
+            </motion.button>
             <AnimatePresence>
               {notifOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  className="absolute right-0 mt-2 w-72 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-3.5 z-50 space-y-2 shadow-2xl"
+                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: OV_EASE }}
+                  style={{ transformOrigin: 'top right' }}
+                  className="absolute right-0 mt-2 w-72 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-3.5 z-50 space-y-2 shadow-2xl backdrop-blur-xl"
                 >
                   <div className="flex items-center justify-between text-xs font-semibold text-[var(--ov-text)]">
                     <span>Recent Activity</span>
                     <button
                       type="button"
                       onClick={() => setNotifOpen(false)}
-                      className="text-[var(--ov-text-muted)] hover:text-[var(--ov-text)] cursor-pointer"
+                      className="text-[var(--ov-text-muted)] hover:text-[var(--ov-text)] cursor-pointer ov-btn-press"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -881,14 +887,20 @@ function OrventraApp() {
                     <p className="text-xs text-[var(--ov-text-muted)] py-3 text-center">No events recorded yet.</p>
                   ) : (
                     <div className="space-y-2 max-h-56 overflow-y-auto ov-scrollbar">
-                      {wsActivities.slice(0, 6).map((act) => (
-                        <div key={act.id} className="text-xs border-b border-[var(--ov-border)] pb-1.5 last:border-0">
+                      {wsActivities.slice(0, 6).map((act, i) => (
+                        <motion.div
+                          key={act.id}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.22, delay: i * 0.035, ease: OV_EASE }}
+                          className="text-xs border-b border-[var(--ov-border)] pb-1.5 last:border-0"
+                        >
                           <div className="flex justify-between gap-2 text-[10px]">
                             <span className="text-[var(--ov-accent)] font-medium truncate">{act.actor}</span>
                             <span className="text-[var(--ov-text-subtle)] font-mono-tech">{formatRelativeTime(act.createdAt)}</span>
                           </div>
                           <p className="text-[var(--ov-text-muted)] mt-0.5 line-clamp-2">{act.summary}</p>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   )}
@@ -897,15 +909,28 @@ function OrventraApp() {
             </AnimatePresence>
           </div>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.92 }}
             onClick={() => handleSetTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="h-8 w-8 rounded-lg bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] flex items-center justify-center text-[var(--ov-text-muted)] hover:text-[var(--ov-accent)] hover:border-[var(--ov-border-strong)] transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-lg bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] flex items-center justify-center text-[var(--ov-text-muted)] hover:text-[var(--ov-accent)] hover:border-[var(--ov-border-strong)] transition-colors cursor-pointer overflow-hidden"
             aria-label="Toggle theme"
-            title={theme === 'dark' ? 'Switch to Enterprise Light theme' : 'Switch to Midnight Intelligence Dark theme'}
+            title={theme === 'dark' ? 'Switch to Enterprise Light theme' : 'Switch to Obsidian Royal Dark theme'}
           >
-            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                transition={{ duration: 0.18, ease: OV_EASE }}
+                className="flex items-center justify-center"
+              >
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
 
           <button
             type="button"
@@ -933,7 +958,7 @@ function OrventraApp() {
       <div className="relative z-10 flex-1 flex min-h-0 overflow-hidden">
         {/* 2. Fixed Left Sidebar */}
         <aside
-          className={`hidden lg:flex flex-col shrink-0 border-r border-[var(--ov-border)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] no-print ${
+          className={`hidden lg:flex flex-col shrink-0 bg-[var(--ov-glass)] backdrop-blur-xl border-r border-[var(--ov-border)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] no-print ${
             sidebarCollapsed ? 'w-[60px]' : 'w-[228px]'
           }`}
         >
@@ -964,15 +989,16 @@ function OrventraApp() {
           )}
         </AnimatePresence>
 
-        {/* Main Scrollable Workspace */}
+        {/* Main Scrollable Workspace with Seamless Page Transition */}
         <main className="flex-1 min-w-0 overflow-y-auto ov-scrollbar p-4 sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${section}_${activeDeptId}`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: OV_EASE }}
+              initial={{ opacity: 0, y: 14, scale: 0.994 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.996 }}
+              transition={{ duration: 0.28, ease: OV_EASE }}
+              className="will-change-transform"
             >
               <Suspense
                 fallback={

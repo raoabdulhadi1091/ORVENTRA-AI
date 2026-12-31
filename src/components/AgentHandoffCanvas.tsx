@@ -166,7 +166,7 @@ export function AgentHandoffCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative flex flex-col bg-[#040811] border border-[var(--ov-border)] rounded-xl overflow-hidden"
+      className="relative flex flex-col bg-[#010104] border border-[var(--ov-border)] rounded-xl overflow-hidden"
     >
       {/* Top Toolbar */}
       <div className="px-4 py-2.5 border-b border-[var(--ov-border)] bg-[var(--ov-surface)]/95 flex flex-wrap items-center justify-between gap-3 z-10">
@@ -178,7 +178,7 @@ export function AgentHandoffCanvas({
             <span className="inline-flex items-center gap-1.5 font-mono-tech text-[9px] uppercase text-[var(--ov-accent)]">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isStreaming ? 'bg-[#22D3EE] animate-pulse' : 'bg-[#34D399]'
+                  isStreaming ? 'bg-[#A855F7] animate-pulse' : 'bg-[#7DD99A]'
                 }`}
               />
               {isStreaming ? 'Active' : 'Standby'}
@@ -195,7 +195,7 @@ export function AgentHandoffCanvas({
             onClick={() => setFocusMode((f) => !f)}
             className={`h-7 px-2.5 rounded border font-mono-tech text-[10px] inline-flex items-center gap-1 cursor-pointer transition-colors ${
               focusMode
-                ? 'border-[#22D3EE]/50 bg-[#22D3EE]/12 text-[#22D3EE]'
+                ? 'border-[#A855F7]/50 bg-[#A855F7]/12 text-[#F0EBEB]'
                 : 'border-[var(--ov-border)] text-[var(--ov-text-muted)] hover:text-[var(--ov-text)]'
             }`}
             title="Highlight active connections"
@@ -288,9 +288,9 @@ export function AgentHandoffCanvas({
             <svg viewBox="0 0 960 580" className="absolute inset-0 w-full h-full pointer-events-none">
               <defs>
                 <radialGradient id="opsCoreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.24" />
-                  <stop offset="55%" stopColor="#438DFF" stopOpacity="0.06" />
-                  <stop offset="100%" stopColor="#040811" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#A855F7" stopOpacity="0.16" />
+                  <stop offset="55%" stopColor="#C4B5FD" stopOpacity="0.04" />
+                  <stop offset="100%" stopColor="#010104" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
@@ -300,7 +300,7 @@ export function AgentHandoffCanvas({
                 rx="165"
                 ry="132"
                 fill="none"
-                stroke="rgba(34,211,238,0.11)"
+                stroke="rgba(124,58,237,0.11)"
                 strokeDasharray="4 6"
               />
               <ellipse
@@ -309,7 +309,7 @@ export function AgentHandoffCanvas({
                 rx="332"
                 ry="224"
                 fill="none"
-                stroke="rgba(56,189,248,0.09)"
+                stroke="rgba(124,58,237,0.09)"
                 strokeDasharray="4 7"
               />
               <circle cx={CX} cy={CY} r="145" fill="url(#opsCoreGlow)" />
@@ -331,10 +331,10 @@ export function AgentHandoffCanvas({
 
                 const strokeColor =
                   edge.status === 'failed'
-                    ? '#FB7185'
+                    ? '#E67D84'
                     : isLive || isHighlighted
-                      ? toDept?.accentHex || '#22D3EE'
-                      : 'rgba(143, 163, 189, 0.28)';
+                      ? toDept?.accentHex || '#A855F7'
+                      : 'rgba(158,144,168,0.28)';
 
                 return (
                   <g key={edge.id} opacity={dimmed ? 0.14 : isLive || isHighlighted ? 0.95 : 0.45}>
@@ -360,7 +360,7 @@ export function AgentHandoffCanvas({
               })}
             </svg>
 
-            {/* 15 Interactive Circular Glowing Neon Nodes */}
+            {/* 15 Interactive Circular Obsidian Royal Nodes */}
             {nodes.map((node) => {
               const dept = DEPARTMENT_MAP[node.id];
               const m = metrics.agentMetrics[node.id];
@@ -370,10 +370,10 @@ export function AgentHandoffCanvas({
                 liveActiveDeptIds.includes(node.id) || m?.status === 'active';
               const isError = m?.status === 'error';
               const color = !enabled
-                ? '#475569'
+                ? '#584C66'
                 : isError
-                  ? '#FB7185'
-                  : dept?.accentHex || '#22D3EE';
+                  ? '#E67D84'
+                  : dept?.accentHex || '#A855F7';
               const connectedToSelected =
                 selectedId === null ||
                 isSelected ||
@@ -410,7 +410,7 @@ export function AgentHandoffCanvas({
                       />
                     )}
                     <div
-                      className="rounded-full flex items-center justify-center bg-[#060C18]/90 transition-transform group-hover:scale-105"
+                      className="rounded-full flex items-center justify-center bg-[#010104]/94 transition-transform group-hover:scale-105"
                       style={{
                         width: node.r * 2,
                         height: node.r * 2,
@@ -428,7 +428,7 @@ export function AgentHandoffCanvas({
                     </div>
                   </div>
 
-                  <span className="font-mono-tech text-[9px] tracking-[0.06em] whitespace-nowrap px-1.5 py-0.5 rounded bg-[#040811]/85 text-[#E6EEF8]">
+                  <span className="font-mono-tech text-[9px] tracking-[0.06em] whitespace-nowrap px-1.5 py-0.5 rounded bg-[#010104]/90 text-[#F0EBEB]">
                     {node.label}
                   </span>
                   {enabled && (isLive || isError || (m && m.totalTasks > 0)) && (
@@ -440,7 +440,7 @@ export function AgentHandoffCanvas({
                     </span>
                   )}
                   {!enabled && (
-                    <span className="font-mono-tech text-[8px] -mt-1 text-[#64748B]">
+                    <span className="font-mono-tech text-[8px] -mt-1 text-[#6F627A]">
                       DISABLED
                     </span>
                   )}
@@ -451,17 +451,17 @@ export function AgentHandoffCanvas({
         </div>
 
         {/* Bottom Canvas Hint */}
-        <div className="pointer-events-none absolute bottom-2.5 left-3 font-mono-tech text-[9px] text-[var(--ov-text-subtle)] bg-[#040811]/80 px-2 py-1 rounded border border-[var(--ov-border)]">
+        <div className="pointer-events-none absolute bottom-2.5 left-3 font-mono-tech text-[9px] text-[var(--ov-text-subtle)] bg-[#010104]/85 px-2 py-1 rounded border border-[var(--ov-border)]">
           Drag to pan · Ctrl+Scroll to zoom · Click any node to inspect
         </div>
 
         {/* Slide-Over Agent Detail Inspector */}
         {selectedId && selectedMetric && selectedDept && (
-          <div className="absolute top-3 right-3 bottom-3 w-[278px] max-w-[calc(100%-24px)] bg-[#070D19]/96 border border-[var(--ov-border-strong)] rounded-lg backdrop-blur-md flex flex-col overflow-hidden z-20 shadow-2xl">
+          <div className="absolute top-3 right-3 bottom-3 w-[278px] max-w-[calc(100%-24px)] bg-[#020107]/97 border border-[var(--ov-border-strong)] rounded-lg backdrop-blur-md flex flex-col overflow-hidden z-20 shadow-2xl">
             <div className="p-3 border-b border-[var(--ov-border)] flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-[#040811]"
+                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-[#010104]"
                   style={{
                     border: `1.5px solid ${selectedDept.accentHex}`,
                     color: selectedDept.accentHex,
@@ -516,7 +516,7 @@ export function AgentHandoffCanvas({
                 </div>
                 <div className="p-2 rounded bg-[var(--ov-bg-secondary)] border border-[var(--ov-border)]">
                   <div className="text-[9px] text-[var(--ov-text-subtle)]">SUCCESS RATE</div>
-                  <div className="text-[11px] text-[#34D399] tabular-nums mt-0.5">
+                  <div className="text-[11px] text-[#7DD99A] tabular-nums mt-0.5">
                     {selectedMetric.successRate !== null ? `${selectedMetric.successRate}%` : '—'}
                   </div>
                 </div>
@@ -572,7 +572,7 @@ export function AgentHandoffCanvas({
               <button
                 type="button"
                 onClick={() => onOpenDepartment(selectedDept.id)}
-                className="h-8 px-2 rounded bg-[#22D3EE]/15 border border-[#22D3EE]/40 text-[#22D3EE] font-mono-tech text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#22D3EE]/25"
+                className="h-8 px-2 rounded bg-[#A855F7]/15 border border-[#A855F7]/40 text-[#A855F7] font-mono-tech text-[10px] inline-flex items-center justify-center gap-1 cursor-pointer hover:bg-[#A855F7]/25"
               >
                 Inspect
                 <ArrowRight className="w-3 h-3" />
@@ -591,12 +591,12 @@ export function AgentHandoffCanvas({
               >
                 {selectedMetric.enabled ? (
                   <>
-                    <Pause className="w-3 h-3 text-[#FACC15]" />
+                    <Pause className="w-3 h-3 text-[#E8B464]" />
                     Disable
                   </>
                 ) : (
                   <>
-                    <Play className="w-3 h-3 text-[#34D399]" />
+                    <Play className="w-3 h-3 text-[#7DD99A]" />
                     Resume
                   </>
                 )}

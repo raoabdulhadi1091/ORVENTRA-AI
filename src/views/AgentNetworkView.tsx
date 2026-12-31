@@ -148,19 +148,19 @@ export function AgentNetworkView({
       {viewMode === 'constellation' ? (
         <div className="grid xl:grid-cols-12 gap-6 items-start">
           {/* Interactive Constellation SVG */}
-          <div className="xl:col-span-8 ov-panel rounded-3xl p-4 sm:p-6 overflow-x-auto bg-gradient-to-br from-[#04060B] via-[#070E10] to-[#04060B]">
+          <div className="xl:col-span-8 ov-panel rounded-3xl p-4 sm:p-6 overflow-x-auto bg-gradient-to-br from-[#010104] via-[#020107] to-[#010104]">
             <svg viewBox="0 0 840 620" className="w-full min-w-[640px] h-auto select-none">
               <defs>
                 <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.32" />
-                  <stop offset="48%" stopColor="#438DFF" stopOpacity="0.09" />
-                  <stop offset="100%" stopColor="#04060B" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#A855F7" stopOpacity="0.16" />
+                  <stop offset="48%" stopColor="#C4B5FD" stopOpacity="0.04" />
+                  <stop offset="100%" stopColor="#010104" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
               {/* Orbital guide ellipses */}
-              <ellipse cx={cx} cy={cy} rx="158" ry="128" fill="none" stroke="rgba(148, 179, 235,0.09)" strokeDasharray="4 6" />
-              <ellipse cx={cx} cy={cy} rx="292" ry="228" fill="none" stroke="rgba(148, 179, 235,0.07)" strokeDasharray="4 6" />
+              <ellipse cx={cx} cy={cy} rx="158" ry="128" fill="none" stroke="rgba(255,255,255,0.09)" strokeDasharray="4 6" />
+              <ellipse cx={cx} cy={cy} rx="292" ry="228" fill="none" stroke="rgba(255,255,255,0.07)" strokeDasharray="4 6" />
               <circle cx={cx} cy={cy} r="152" fill="url(#coreGlow)" />
 
               {/* Connections from Core to all 15 Departments */}
@@ -176,7 +176,7 @@ export function AgentNetworkView({
                       y1={cy}
                       x2={x}
                       y2={y}
-                      stroke={isSelected || isActive ? dept.accentHex : 'rgba(130,145,165,0.22)'}
+                      stroke={isSelected || isActive ? dept.accentHex : 'rgba(158,144,168,0.22)'}
                       strokeWidth={isSelected ? 2 : isActive ? 1.8 : 1}
                       strokeDasharray={isActive ? '6 4' : undefined}
                       opacity={isMatch ? (isSelected ? 0.9 : 0.55) : 0.12}
@@ -202,13 +202,13 @@ export function AgentNetworkView({
                   cy={cy}
                   r="64"
                   fill="none"
-                  stroke="#38BDF8"
+                  stroke="#A855F7"
                   strokeWidth="1"
                   animate={{ r: [56, 78, 56], opacity: [0.42, 0.08, 0.42] }}
                   transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
                 />
-                <circle cx={cx} cy={cy} r="52" fill="#0C1220" stroke="#38BDF8" strokeWidth="1.8" />
-                <circle cx={cx} cy={cy} r="38" fill="none" stroke="#438DFF" strokeWidth="1" opacity="0.5" />
+                <circle cx={cx} cy={cy} r="52" fill="#020107" stroke="#A855F7" strokeWidth="1.8" />
+                <circle cx={cx} cy={cy} r="38" fill="none" stroke="#C4B5FD" strokeWidth="1" opacity="0.5" />
                 <text
                   x={cx}
                   y={cy - 4}
@@ -225,7 +225,7 @@ export function AgentNetworkView({
                   x={cx}
                   y={cy + 14}
                   textAnchor="middle"
-                  fill="#38BDF8"
+                  fill="#A855F7"
                   fontSize="9"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -254,15 +254,15 @@ export function AgentNetworkView({
                       width="116"
                       height="48"
                       rx="12"
-                      fill={isSelected ? '#111A2E' : '#0C1220'}
-                      stroke={isSelected ? '#38BDF8' : enabled ? 'rgba(148, 179, 235,0.16)' : 'rgba(148, 179, 235,0.06)'}
+                      fill={isSelected ? '#04030A' : '#020107'}
+                      stroke={isSelected ? '#A855F7' : enabled ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)'}
                       strokeWidth={isSelected ? 1.8 : 1}
                     />
                     <text
                       x="0"
                       y="-4"
                       textAnchor="middle"
-                      fill={enabled ? '#F2F7F6' : '#64748B'}
+                      fill={enabled ? '#F2F7F6' : '#6F627A'}
                       fontSize="11"
                       fontWeight="600"
                       fontFamily="DM Sans, sans-serif"
@@ -273,7 +273,7 @@ export function AgentNetworkView({
                       x="0"
                       y="12"
                       textAnchor="middle"
-                      fill={enabled ? (st.status === 'error' ? '#FB7185' : st.status === 'active' ? '#22E6FF' : '#94A3B8') : '#64748B'}
+                      fill={enabled ? (st.status === 'error' ? '#E67D84' : st.status === 'active' ? '#A855F7' : '#9E90A8') : '#6F627A'}
                       fontSize="9"
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -369,7 +369,7 @@ export function AgentNetworkView({
             <button
               type="button"
               onClick={() => onOpenDepartment(selectedDept.id)}
-              className="w-full h-11 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 cursor-pointer ov-glow-mint"
+              className="w-full h-11 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 cursor-pointer ov-glow-mint"
             >
               <Settings2 className="w-4 h-4" />
               Open Department Workspace
@@ -407,7 +407,7 @@ export function AgentNetworkView({
                         {enabled && (
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${st.status === 'active' ? 'animate-pulse' : ''}`}
-                            style={{ backgroundColor: st.status === 'error' ? '#FB7185' : dept.accentHex }}
+                            style={{ backgroundColor: st.status === 'error' ? '#E67D84' : dept.accentHex }}
                             aria-hidden="true"
                           />
                         )}

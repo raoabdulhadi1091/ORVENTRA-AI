@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { OrventraHumanoid3D, type RobotLifecycleState } from '../components/OrventraHumanoid3D';
+import { IntelligenceOrb } from '../components/IntelligenceOrb';
+import type { RobotLifecycleState } from '../components/OrventraHumanoid3D';
 import { postJson } from '../lib/api';
 import { DEPARTMENTS, DEPARTMENT_MAP } from '../shared/departments';
 import type {
@@ -51,13 +52,13 @@ interface AssistantApiResponse {
 }
 
 const STATE_BADGE: Record<RobotLifecycleState, { label: string; color: string; desc: string }> = {
-  idle: { label: 'IDLE', color: '#22E6FF', desc: 'Observing workspace · cursor tracking active' },
-  listening: { label: 'LISTENING', color: '#38BDF8', desc: 'Capturing operator instruction' },
-  thinking: { label: 'THINKING', color: '#A78BFA', desc: 'Evaluating workspace context & tools' },
-  responding: { label: 'RESPONDING', color: '#22E6FF', desc: 'Delivering grounded response' },
-  executing: { label: 'EXECUTING', color: '#2EE5A8', desc: 'Routing confirmed action to module' },
-  success: { label: 'SUCCESS', color: '#2EE5A8', desc: 'Completed without errors' },
-  error: { label: 'ERROR', color: '#FB7185', desc: 'Backend returned an error — returning to idle' },
+  idle: { label: 'IDLE', color: '#A855F7', desc: 'Observing workspace · cursor tracking active' },
+  listening: { label: 'LISTENING', color: '#A855F7', desc: 'Capturing operator instruction' },
+  thinking: { label: 'THINKING', color: '#C4B5FD', desc: 'Evaluating workspace context & tools' },
+  responding: { label: 'RESPONDING', color: '#A855F7', desc: 'Delivering grounded response' },
+  executing: { label: 'EXECUTING', color: '#7DD99A', desc: 'Routing confirmed action to module' },
+  success: { label: 'SUCCESS', color: '#7DD99A', desc: 'Completed without errors' },
+  error: { label: 'ERROR', color: '#E67D84', desc: 'Backend returned an error — returning to idle' },
 };
 
 const QUICK_PROMPTS = [
@@ -248,7 +249,7 @@ export function LiveAgentView({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#22E6FF] uppercase flex items-center gap-2">
+          <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#A855F7] uppercase flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: badge.color, boxShadow: `0 0 10px ${badge.color}` }}
@@ -280,10 +281,10 @@ export function LiveAgentView({
         {/* Left: Large Interactive 3D Humanoid Robot + Live Context */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div
-            className="relative rounded-3xl ov-hud-frame border border-[rgba(186,214,255,0.16)] overflow-hidden p-4"
+            className="relative rounded-3xl ov-hud-frame border border-[rgba(255,255,255,0.12)] overflow-hidden p-4"
             style={{
               background:
-                'linear-gradient(155deg, rgba(8,14,28,0.94) 0%, rgba(4,8,16,0.96) 100%)',
+                'linear-gradient(155deg, rgba(4,3,10,0.97) 0%, rgba(1,1,4,0.99) 100%)',
             }}
           >
             <div
@@ -291,21 +292,17 @@ export function LiveAgentView({
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(ellipse 62% 58% at 50% 42%, rgba(34,230,255,0.15) 0%, rgba(124,107,255,0.09) 46%, transparent 74%)',
+                  'radial-gradient(ellipse 62% 58% at 50% 42%, rgba(124,58,237,0.09) 0%, rgba(168,85,247,0.05) 46%, transparent 74%)',
               }}
             />
 
-            <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-[#93A4BD] mb-1 px-1">
+            <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-[#9E90A8] mb-1 px-1">
               <span>{workspace?.name || 'Default Workspace'}</span>
               <span style={{ color: badge.color }}>{badge.desc}</span>
             </div>
 
             <div className="relative z-10">
-              <OrventraHumanoid3D
-                variant="showcase"
-                state={robotState}
-                activationSignal={activationSignal}
-              />
+              <IntelligenceOrb state={robotState} variant="stage" />
             </div>
 
             {/* Real Connected Tools Bar */}
@@ -322,13 +319,13 @@ export function LiveAgentView({
                     key={stat.label}
                     type="button"
                     onClick={() => onNavigate(stat.section)}
-                    className="rounded-xl bg-[#0B1325]/90 border border-[rgba(186,214,255,0.12)] hover:border-[#22E6FF]/45 p-2.5 text-left transition-colors cursor-pointer"
+                    className="rounded-xl bg-[#020107]/95 border border-[rgba(255,255,255,0.09)] hover:border-[#A855F7]/45 p-2.5 text-left transition-colors cursor-pointer"
                   >
-                    <div className="flex items-center justify-between text-[#93A4BD] text-[10px]">
+                    <div className="flex items-center justify-between text-[#9E90A8] text-[10px]">
                       <span>{stat.label}</span>
-                      <Icon className="w-3 h-3 text-[#22E6FF]" />
+                      <Icon className="w-3 h-3 text-[#A855F7]" />
                     </div>
-                    <div className="font-display text-lg font-semibold text-[#F2F7FF] mt-0.5 tabular-nums">
+                    <div className="font-display text-lg font-semibold text-[#F0EBEB] mt-0.5 tabular-nums">
                       {stat.value}
                     </div>
                   </button>
@@ -376,17 +373,17 @@ export function LiveAgentView({
             {/* Connected Module Quick Status */}
             <div className="pt-2 border-t border-[var(--ov-border)] flex flex-wrap gap-2 text-[10px] text-[var(--ov-text-muted)] font-mono-tech">
               <span className="inline-flex items-center gap-1">
-                <Globe className="w-3 h-3 text-[#22E6FF]" />
+                <Globe className="w-3 h-3 text-[#A855F7]" />
                 Deep Research
               </span>
               <span>·</span>
               <span className="inline-flex items-center gap-1">
-                <GitBranch className="w-3 h-3 text-[#7C6BFF]" />
+                <GitBranch className="w-3 h-3 text-[#7C3AED]" />
                 Task Flows
               </span>
               <span>·</span>
               <span className="inline-flex items-center gap-1">
-                <Activity className="w-3 h-3 text-[#2EE5A8]" />
+                <Activity className="w-3 h-3 text-[#7DD99A]" />
                 {liveActiveDeptIds.length} active right now
               </span>
             </div>
@@ -419,9 +416,9 @@ export function LiveAgentView({
                 <div
                   className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap ${
                     m.role === 'user'
-                      ? 'bg-gradient-to-br from-[#06B6D4]/24 to-[#3B82F6]/24 border border-[#22E6FF]/38 text-[var(--ov-text)]'
+                      ? 'bg-gradient-to-br from-[#A855F7]/24 to-[#C4B5FD]/24 border border-[#A855F7]/38 text-[var(--ov-text)]'
                       : m.error
-                        ? 'bg-[#FB7185]/12 border border-[#FB7185]/40 text-[#FECDD3]'
+                        ? 'bg-[#E67D84]/12 border border-[#E67D84]/40 text-[#F0C8CA]'
                         : 'bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] text-[var(--ov-text)]'
                   }`}
                 >
@@ -430,18 +427,18 @@ export function LiveAgentView({
 
                 {/* Explicit Operator Confirmation Action Card */}
                 {m.action && (
-                  <div className="mt-2.5 max-w-[88%] rounded-2xl bg-[#0B1528]/92 border border-[#22E6FF]/38 p-3.5 space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#F2F7FF]">
+                  <div className="mt-2.5 max-w-[88%] rounded-2xl bg-[#030208]/96 border border-[#A855F7]/30 p-3.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#F0EBEB]">
                       <span>{m.action.label}</span>
                       {m.actionConfirmed && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech text-[#2EE5A8]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech text-[#7DD99A]">
                           <CheckCircle2 className="w-3 h-3" />
                           Confirmed
                         </span>
                       )}
                     </div>
                     {(m.action.description || m.action.missionObjective) && (
-                      <p className="text-[11px] text-[#93A4BD] leading-relaxed">
+                      <p className="text-[11px] text-[#9E90A8] leading-relaxed">
                         {m.action.description || m.action.missionObjective}
                       </p>
                     )}
@@ -468,7 +465,7 @@ export function LiveAgentView({
                   exit={{ opacity: 0 }}
                   className="inline-flex items-center gap-2 rounded-2xl bg-[var(--ov-surface-elevated)] border border-[var(--ov-border)] px-4 py-2.5 text-xs text-[var(--ov-text-muted)]"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] animate-pulse" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#C4B5FD] animate-pulse" />
                   Analyzing workspace context...
                 </motion.div>
               )}

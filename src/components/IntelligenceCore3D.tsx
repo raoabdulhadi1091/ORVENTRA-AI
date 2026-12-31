@@ -9,11 +9,11 @@ export interface CoreNodeInfo {
 }
 
 export const CORE_SPECIALISTS: CoreNodeInfo[] = [
-  { id: 'coordinator', label: 'Coordinator', color: 0x38bdf8 },
-  { id: 'research', label: 'Web Research', color: 0x22d3ee },
-  { id: 'documents', label: 'Document Parser', color: 0xa78bfa },
-  { id: 'data', label: 'Data Intelligence', color: 0x60a5fa },
-  { id: 'synthesis', label: 'Synthesis Engine', color: 0x34d399 },
+  { id: 'coordinator', label: 'Coordinator', color: 0xc4b5fd },
+  { id: 'research', label: 'Web Research', color: 0x7c3aed },
+  { id: 'documents', label: 'Document Parser', color: 0x8d6383 },
+  { id: 'data', label: 'Data Intelligence', color: 0xa855f7 },
+  { id: 'synthesis', label: 'Synthesis Engine', color: 0x7dd99a },
 ];
 
 export function IntelligenceCore3D({
@@ -79,56 +79,56 @@ export function IntelligenceCore3D({
     scene.environment = envTex;
     pmrem.dispose();
 
-    // Lighting rig
-    const keyLight = new THREE.DirectionalLight(0xe0f2fe, 2.4);
+    // Warm Obsidian Royal Lighting Rig
+    const keyLight = new THREE.DirectionalLight(0xf0ebeb, 2.2);
     keyLight.position.set(4, 5, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 2.8);
+    const rimLight = new THREE.DirectionalLight(0x7c3aed, 2.6);
     rimLight.position.set(-5, -2, -4);
     scene.add(rimLight);
 
-    const violetLight = new THREE.PointLight(0x8b5cf6, 4.2, 10);
-    violetLight.position.set(0, 2.2, 1.5);
-    scene.add(violetLight);
+    const plumLight = new THREE.PointLight(0x6e4766, 4.0, 10);
+    plumLight.position.set(0, 2.2, 1.5);
+    scene.add(plumLight);
 
-    const hemi = new THREE.HemisphereLight(0xa78bfa, 0x04060b, 1.0);
+    const hemi = new THREE.HemisphereLight(0xc4b5fd, 0x05040a, 0.95);
     scene.add(hemi);
 
     const coreGroup = new THREE.Group();
     scene.add(coreGroup);
 
-    // 1. Central Coordinator energy nucleus (bright plasma heart + machined obsidian facet cage)
+    // 1. Central Coordinator energy nucleus (warm champagne heart + obsidian facet cage)
     const heartGeo = new THREE.OctahedronGeometry(0.42, 1);
     const heartMat = new THREE.MeshBasicMaterial({
-      color: 0xeaf6ff,
+      color: 0xf0ebeb,
       transparent: true,
-      opacity: 0.96,
+      opacity: 0.95,
     });
     const heartMesh = new THREE.Mesh(heartGeo, heartMat);
     coreGroup.add(heartMesh);
 
     const innerGeo = new THREE.IcosahedronGeometry(0.68, 1);
     const innerMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1224,
-      emissive: 0x0891b2,
-      emissiveIntensity: 0.62,
+      color: 0x120d22,
+      emissive: 0x7c3aed,
+      emissiveIntensity: 0.56,
       metalness: 0.92,
-      roughness: 0.12,
-      clearcoat: 1,
+      roughness: 0.14,
+      clearcoat: 0.95,
       clearcoatRoughness: 0.08,
       transparent: true,
-      opacity: 0.86,
+      opacity: 0.88,
     });
     const innerCore = new THREE.Mesh(innerGeo, innerMat);
     coreGroup.add(innerCore);
 
-    // Inner bright plasma glow sphere
+    // Inner warm glow sphere
     const haloGeo = new THREE.SphereGeometry(0.92, 24, 24);
     const haloMat = new THREE.MeshBasicMaterial({
-      color: 0x22e6ff,
+      color: 0x7c3aed,
       transparent: true,
-      opacity: 0.13,
+      opacity: 0.12,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -138,10 +138,10 @@ export function IntelligenceCore3D({
     // 2. Geodesic wireframe shell
     const shellGeo = new THREE.IcosahedronGeometry(1.16, 2);
     const shellMat = new THREE.MeshStandardMaterial({
-      color: 0x8b5cf6,
+      color: 0x8d6383,
       wireframe: true,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.34,
       roughness: 0.24,
       metalness: 0.78,
     });
@@ -151,11 +151,11 @@ export function IntelligenceCore3D({
     // 3. Outer precision gimbal rings
     const ringGeo1 = new THREE.TorusGeometry(1.62, 0.017, 12, 96);
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0x22d3ee,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.42,
+      color: 0x7c3aed,
+      emissive: 0x8a582e,
+      emissiveIntensity: 0.38,
       metalness: 0.92,
-      roughness: 0.18,
+      roughness: 0.2,
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
     ring1.rotation.x = Math.PI * 0.38;
@@ -163,9 +163,9 @@ export function IntelligenceCore3D({
 
     const ringGeo2 = new THREE.TorusGeometry(1.94, 0.013, 12, 96);
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0x60a5fa,
-      emissive: 0x1d4ed8,
-      emissiveIntensity: 0.32,
+      color: 0xc4b5fd,
+      emissive: 0x6e563d,
+      emissiveIntensity: 0.24,
       metalness: 0.92,
       roughness: 0.22,
     });
@@ -176,9 +176,9 @@ export function IntelligenceCore3D({
 
     const ringGeo3 = new THREE.TorusGeometry(2.26, 0.008, 10, 96);
     const ringMat3 = new THREE.MeshStandardMaterial({
-      color: 0xa78bfa,
+      color: 0x8d6383,
       transparent: true,
-      opacity: 0.56,
+      opacity: 0.54,
       metalness: 0.88,
       roughness: 0.24,
     });
@@ -191,9 +191,9 @@ export function IntelligenceCore3D({
     const tickCount = isMobile ? 36 : 60;
     const tickGeo = new THREE.BoxGeometry(0.012, 0.085, 0.012);
     const tickMat = new THREE.MeshBasicMaterial({
-      color: 0x7ce8ff,
+      color: 0xc4b5fd,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.38,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -221,14 +221,14 @@ export function IntelligenceCore3D({
     const nodeGeo = new THREE.SphereGeometry(0.082, 16, 16);
     const nodeRingGeo = new THREE.RingGeometry(0.115, 0.15, 24);
     const nodeRings: THREE.Mesh[] = [];
-    const palette = [0x22d3ee, 0xa78bfa, 0x60a5fa, 0x34d399];
+    const palette = [0x7c3aed, 0x8d6383, 0xc4b5fd, 0x7dd99a];
 
     for (let i = 0; i < nodeCount; i++) {
       const hex = palette[i % palette.length];
       const mat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
+        color: 0xf0ebeb,
         emissive: hex,
-        emissiveIntensity: 0.9,
+        emissiveIntensity: 0.85,
         roughness: 0.18,
         metalness: 0.5,
       });
@@ -259,7 +259,7 @@ export function IntelligenceCore3D({
     const linkMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.68,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -272,10 +272,10 @@ export function IntelligenceCore3D({
     const packetGeo = new THREE.BufferGeometry();
     packetGeo.setAttribute('position', new THREE.BufferAttribute(packetPositions, 3));
     const packetMat = new THREE.PointsMaterial({
-      color: 0xe0f2fe,
-      size: 0.085,
+      color: 0xf0ebeb,
+      size: 0.08,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.9,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -296,10 +296,10 @@ export function IntelligenceCore3D({
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0x60a5fa,
-      size: 0.032,
+      color: 0xa855f7,
+      size: 0.03,
       transparent: true,
-      opacity: 0.56,
+      opacity: 0.48,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -375,7 +375,7 @@ export function IntelligenceCore3D({
     let disposed = false;
 
     const tmpC = new THREE.Color();
-    const dimC = new THREE.Color(0x1e3a8a);
+    const dimC = new THREE.Color(0x4f1be2);
 
     const afterDraw = (cb: () => void) => {
       const gl = renderer.getContext() as WebGL2RenderingContext;

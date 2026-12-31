@@ -56,7 +56,7 @@ export function ToastStack({
             toast.type === 'success'
               ? 'var(--ov-emerald)'
               : toast.type === 'error'
-                ? '#FB7185'
+                ? '#E67D84'
                 : 'var(--ov-cyan)';
           return (
             <motion.div

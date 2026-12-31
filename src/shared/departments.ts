@@ -26,7 +26,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Mission planning, delegation & execution coordination',
     description:
       'Breaks complex executive objectives into dependency-ordered subtasks, selects optimal departments, tracks progress, and synthesizes final deliverables.',
-    accentHex: '#22D3EE',
+    accentHex: '#A855F7',
     iconName: 'Orbit',
     capabilities: [
       'Mission decomposition',
@@ -50,7 +50,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Grounded multi-source research, URL intelligence & verification',
     description:
       'Conducts live web-grounded research, extracts key evidence from submitted URLs, evaluates source credibility, and compiles cited intelligence briefs.',
-    accentHex: '#F472B6',
+    accentHex: '#C4B5FD',
     iconName: 'Globe',
     capabilities: [
       'Live web research',
@@ -76,7 +76,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Statistical analysis, cleaning, correlation & predictive insights',
     description:
       'Inspects CSV and Excel datasets, detects missing values and duplicates, computes descriptive statistics and correlations, and recommends predictive models.',
-    accentHex: '#A78BFA',
+    accentHex: '#8B5CF6',
     iconName: 'BarChart3',
     capabilities: [
       'Dataset profiling',
@@ -101,7 +101,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Architecture, code generation, debugging, reviews & testing',
     description:
       'Produces production-minded TypeScript, Python, and system architectures with debugging diagnostics, unit test plans, and clear technical documentation.',
-    accentHex: '#4ADE80',
+    accentHex: '#7DD99A',
     iconName: 'Code2',
     capabilities: [
       'System architecture',
@@ -126,7 +126,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Market sizing, SWOT analysis, positioning & growth strategy',
     description:
       'Evaluates business models, crafts competitive positioning matrices, develops go-to-market playbooks, and synthesizes executive strategy memos.',
-    accentHex: '#2DD4BF',
+    accentHex: '#E6A3A0',
     iconName: 'Briefcase',
     capabilities: [
       'SWOT & moat analysis',
@@ -150,7 +150,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'PDF, TXT, CSV & image OCR extraction, synthesis & Q&A',
     description:
       'Extracts structured facts from uploaded documents, summarizes long memos, compares revisions, and answers grounded questions with explicit citations.',
-    accentHex: '#FACC15',
+    accentHex: '#D8B4FE',
     iconName: 'FileText',
     capabilities: [
       'Document synthesis',
@@ -176,7 +176,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Defensive architecture review, compliance & threat modeling',
     description:
       'Performs defensive configuration audits, OWASP risk assessments, privacy posture checks, and practical remediation roadmaps for modern web apps.',
-    accentHex: '#FB7185',
+    accentHex: '#E67D84',
     iconName: 'ShieldCheck',
     capabilities: [
       'Threat modeling',
@@ -201,7 +201,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Grants, scholarships, fellowships, roles & deadline tracking',
     description:
       'Researches real funding programs, accelerator cohorts, scholarships, and career opportunities with eligibility checklists and structured application timelines.',
-    accentHex: '#818CF8',
+    accentHex: '#B794F6',
     iconName: 'Compass',
     capabilities: [
       'Grant & fund scouting',
@@ -226,7 +226,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Brand narrative, SEO briefs, campaigns & distribution strategy',
     description:
       'Develops high-converting product positioning, content calendars, SEO keyword architectures, launch announcements, and multi-channel campaign playbooks.',
-    accentHex: '#E879F9',
+    accentHex: '#C084FC',
     iconName: 'Megaphone',
     capabilities: [
       'Launch campaigns',
@@ -250,7 +250,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Image inspection, OCR, UI critique & visual reasoning',
     description:
       'Analyzes uploaded screenshots, diagrams, receipts, and photographs using multimodal reasoning for OCR extraction, object inventory, and design critique.',
-    accentHex: '#38BDF8',
+    accentHex: '#E8B464',
     iconName: 'Eye',
     capabilities: [
       'Visual inspection',
@@ -274,7 +274,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Workflow blueprints, webhooks, triggers & operational playbooks',
     description:
       'Designs reliable event-driven automations, webhook integrations, conditional routing logic, retry strategies, and human-in-the-loop operational pipelines.',
-    accentHex: '#FB923C',
+    accentHex: '#D28F78',
     iconName: 'Workflow',
     capabilities: [
       'Trigger design',
@@ -298,7 +298,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Roadmaps, milestones, sprint planning & dependency tracking',
     description:
       'Translates high-level initiatives into phased milestones, owner matrices, sprint backlogs, critical-path dependencies, and executive status summaries.',
-    accentHex: '#438DFF',
+    accentHex: '#9E90A8',
     iconName: 'KanbanSquare',
     capabilities: [
       'Phased roadmaps',
@@ -322,7 +322,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Unit economics, budgets, runway forecasts & cost optimization',
     description:
       'Models SaaS unit economics, categorizes cost structures, builds scenario forecasts (base/upside/downside), and flags cloud or vendor spend optimizations.',
-    accentHex: '#34D399',
+    accentHex: '#86C99E',
     iconName: 'TrendingUp',
     capabilities: [
       'Runway & burn modeling',
@@ -346,7 +346,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Collections, semantic retrieval, indexing & context synthesis',
     description:
       'Organizes institutional documents into searchable collections, extracts reusable knowledge graphs, and grounds agent responses in workspace memory.',
-    accentHex: '#0EA5E9',
+    accentHex: '#9D7BF2',
     iconName: 'Database',
     capabilities: [
       'Collection taxonomy',
@@ -371,7 +371,7 @@ export const DEPARTMENTS: DepartmentDefinition[] = [
     tagline: 'Fact checking, consistency audits & deliverable scoring',
     description:
       'Audits outputs from other departments for factual grounding, internal consistency, completeness against the mission brief, and clarity before final release.',
-    accentHex: '#38BDF8',
+    accentHex: '#C7BCB6',
     iconName: 'BadgeCheck',
     capabilities: [
       'Fact & logic audits',

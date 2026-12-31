@@ -13,6 +13,11 @@ function isChunkLoadError(err: unknown): boolean {
   );
 }
 
+function isRateLimitError(err: unknown): boolean {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return msg.includes('rate exceeded') || msg.includes('rate limit') || msg.includes('429');
+}
+
 /**
  * Wraps React.lazy with an automatic retry for transient network hiccups, and a single
  * guarded page reload if a dynamic module fails because the dev server restarted or
@@ -31,12 +36,12 @@ export function lazyWithRetry<T extends ComponentType<any>>(
       }
       return mod;
     } catch (firstError) {
-      if (!isChunkLoadError(firstError)) {
+      if (!isChunkLoadError(firstError) || isRateLimitError(firstError)) {
         throw firstError;
       }
 
-      // Retry once after a brief delay for transient dev-server/proxy hiccups
-      await new Promise((resolve) => setTimeout(resolve, 450));
+      // Retry once after a backoff delay so transient proxy throttling settles
+      await new Promise((resolve) => setTimeout(resolve, 1200));
       try {
         const mod = await factory();
         try {
@@ -46,7 +51,7 @@ export function lazyWithRetry<T extends ComponentType<any>>(
         }
         return mod;
       } catch (secondError) {
-        if (isChunkLoadError(secondError)) {
+        if (isChunkLoadError(secondError) && !isRateLimitError(secondError)) {
           let alreadyReloaded = false;
           try {
             alreadyReloaded = sessionStorage.getItem(RELOAD_KEY) === '1';

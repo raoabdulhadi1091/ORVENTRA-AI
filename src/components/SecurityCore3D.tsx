@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { probeWebGL } from '../lib/webgl';
 
 export function SecurityCore3D({ className = '' }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -15,7 +16,10 @@ export function SecurityCore3D({ className = '' }: { className?: string }) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const { supported, isSoftware: isSoftwareGl } = probeWebGL();
-    if (!supported) return;
+    if (!supported) {
+      setFallback(true);
+      return;
+    }
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -25,6 +29,7 @@ export function SecurityCore3D({ className = '' }: { className?: string }) {
         powerPreference: 'high-performance',
       });
     } catch {
+      setFallback(true);
       return;
     }
 
@@ -72,71 +77,71 @@ export function SecurityCore3D({ className = '' }: { className?: string }) {
       return g;
     };
 
-    // Lighting matching ORVENTRA AI cyan/emerald/violet security accents
-    scene.add(new THREE.HemisphereLight(0x88f4ff, 0x0b1024, 1.0));
-    const keyLight = new THREE.DirectionalLight(0xeef8ff, 2.2);
+    // Lighting matching Obsidian Royal bronze/champagne/sage security accents
+    scene.add(new THREE.HemisphereLight(0xc4b5fd, 0x0b0814, 1.0));
+    const keyLight = new THREE.DirectionalLight(0xf0ebeb, 2.2);
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.DirectionalLight(0x22e6ff, 2.4);
-    cyanRim.position.set(-4.5, 2, -2);
-    scene.add(cyanRim);
+    const bronzeRim = new THREE.DirectionalLight(0x7c3aed, 2.4);
+    bronzeRim.position.set(-4.5, 2, -2);
+    scene.add(bronzeRim);
 
-    const emeraldCoreLight = new THREE.PointLight(0x2ee5a8, 7.5, 8, 1.5);
+    const emeraldCoreLight = new THREE.PointLight(0xc4b5fd, 7.0, 8, 1.5);
     scene.add(emeraldCoreLight);
 
     // Materials
     const alloyMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd0e2f8,
+      color: 0xc4b5fd,
       metalness: 0.94,
-      roughness: 0.2,
-      clearcoat: 0.8,
-      envMapIntensity: 1.5,
+      roughness: 0.22,
+      clearcoat: 0.72,
+      envMapIntensity: 1.45,
     });
 
     const obsidianMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0d1527,
+      color: 0x1b1419,
       metalness: 0.88,
       roughness: 0.32,
-      clearcoat: 0.9,
-      envMapIntensity: 1.35,
+      clearcoat: 0.85,
+      envMapIntensity: 1.3,
     });
 
     const glassShieldMat = new THREE.MeshPhysicalMaterial({
-      color: 0x8aeaff,
-      metalness: 0.08,
-      roughness: isSoftwareGl ? 0.18 : 0.08,
-      transmission: isSoftwareGl ? 0 : 0.82,
+      color: 0xa855f7,
+      metalness: 0.10,
+      roughness: isSoftwareGl ? 0.22 : 0.12,
+      transmission: isSoftwareGl ? 0 : 0.74,
       transparent: true,
-      opacity: isSoftwareGl ? 0.28 : 0.9,
+      opacity: isSoftwareGl ? 0.26 : 0.84,
       ior: 1.54,
       thickness: 0.7,
-      attenuationColor: new THREE.Color(0x22e6ff),
-      envMapIntensity: 1.45,
+      attenuationColor: new THREE.Color(0x7c3aed),
+      envMapIntensity: 1.35,
       side: THREE.DoubleSide,
     });
 
     const coreEmissiveMat = new THREE.MeshStandardMaterial({
-      color: 0xbfffe9,
-      emissive: new THREE.Color(0x2ee5a8),
-      emissiveIntensity: 2.2,
-      roughness: 0.15,
-      metalness: 0.2,
+      color: 0xf0ebeb,
+      emissive: new THREE.Color(0x7c3aed),
+      emissiveIntensity: 1.9,
+      roughness: 0.18,
+      metalness: 0.25,
     });
 
     const cyanLineMat = new THREE.LineBasicMaterial({
-      color: 0x22e6ff,
+      color: 0x7c3aed,
       transparent: true,
-      opacity: 0.56,
+      opacity: 0.54,
     });
 
     const violetLineMat = new THREE.LineBasicMaterial({
-      color: 0x7c6bff,
+      color: 0x8d6383,
       transparent: true,
       opacity: 0.44,
     });
 
-    const packetMat = new THREE.MeshBasicMaterial({ color: 0x22e6ff });
+    const packetMat = new THREE.MeshBasicMaterial({ color: 0xc4b5fd });
 
     materials.push(
       alloyMat,
@@ -349,6 +354,7 @@ export function SecurityCore3D({ className = '' }: { className?: string }) {
       e.preventDefault();
       cancelAnimationFrame(rafId);
       window.clearTimeout(softTimer);
+      setFallback(true);
     };
     canvas.addEventListener('webglcontextlost', onLost);
 
@@ -368,6 +374,25 @@ export function SecurityCore3D({ className = '' }: { className?: string }) {
       if (canvas.parentNode === container) container.removeChild(canvas);
     };
   }, []);
+
+  if (fallback) {
+    return (
+      <div
+        className={`relative w-full h-[300px] sm:h-[340px] lg:h-[380px] flex items-center justify-center select-none pointer-events-none ${className}`}
+        aria-label="ORVENTRA AI security architecture diagram"
+      >
+        <div className="relative flex items-center justify-center w-60 h-60">
+          <div className="absolute inset-0 rounded-full border border-white/[0.08]" />
+          <div className="absolute inset-6 rounded-full border border-dashed border-[#A855F7]/30" />
+          <div className="absolute inset-12 rounded-full border border-[#7DD99A]/25 bg-[radial-gradient(circle,rgba(125,217,154,0.14)_0%,rgba(124,58,237,0.12)_55%,transparent_80%)]" />
+          <svg viewBox="0 0 64 64" className="relative w-16 h-16 text-[#E9D5FF]" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M32 6 52 14v16c0 13.4-8.5 23.6-20 28C20.5 53.6 12 43.4 12 30V14L32 6Z" fill="rgba(124,58,237,0.2)" />
+            <path d="m23.5 32.5 5.5 5.5 11.5-12" stroke="#7DD99A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

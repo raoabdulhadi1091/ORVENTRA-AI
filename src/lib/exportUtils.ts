@@ -79,11 +79,11 @@ export function downloadPrintableHtml(title: string, markdownContent: string, ca
 <meta charset="utf-8" />
 <title>${title.replace(/</g, '&lt;')} — ORVENTRA AI</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; color: #0C1524; background: #fff; max-width: 820px; margin: 48px auto; padding: 0 24px; line-height: 1.65; }
-  header { border-bottom: 2px solid #008A77; padding-bottom: 16px; margin-bottom: 32px; }
-  .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #008A77; text-transform: uppercase; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #0B0814; background: #fff; max-width: 820px; margin: 48px auto; padding: 0 24px; line-height: 1.65; }
+  header { border-bottom: 2px solid #A855F7; padding-bottom: 16px; margin-bottom: 32px; }
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #A855F7; text-transform: uppercase; }
   h1 { margin: 8px 0 4px; font-size: 28px; }
-  .meta { color: #526277; font-size: 13px; }
+  .meta { color: #6F627A; font-size: 13px; }
   pre { white-space: pre-wrap; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.7; }
 </style>
 </head>

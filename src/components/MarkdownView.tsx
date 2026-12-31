@@ -62,7 +62,7 @@ export function MarkdownView({ content }: { content: string }) {
             const isBlock = className?.includes('language-');
             if (isBlock) {
               return (
-                <pre className="p-3.5 rounded-xl bg-[#05080F] border border-white/10 overflow-x-auto text-xs font-mono-tech text-[#E2ECFF] leading-relaxed my-2">
+                <pre className="p-3.5 rounded-xl bg-[#05040A] border border-white/10 overflow-x-auto text-xs font-mono-tech text-[#F0EBEB] leading-relaxed my-2">
                   <code>{children}</code>
                 </pre>
               );

@@ -122,7 +122,7 @@ export function MonitoringCenterView({
           </div>
           <div>
             <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Error Rate</div>
-            <div className={`text-lg font-semibold mt-0.5 tabular-nums ${serverMetrics.errorRatePct > 5 ? 'text-[#FB7185]' : 'text-[#34D399]'}`}>
+            <div className={`text-lg font-semibold mt-0.5 tabular-nums ${serverMetrics.errorRatePct > 5 ? 'text-[#E67D84]' : 'text-[#7DD99A]'}`}>
               {serverMetrics.errorRatePct}%
             </div>
           </div>

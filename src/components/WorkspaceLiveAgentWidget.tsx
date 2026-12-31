@@ -9,7 +9,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { OrventraHumanoid3D, type RobotLifecycleState } from './OrventraHumanoid3D';
+import { IntelligenceOrb } from './IntelligenceOrb';
+import type { RobotLifecycleState } from './OrventraHumanoid3D';
 import { OrventraLogo } from './OrventraLogo';
 import { postJson } from '../lib/api';
 import { DEPARTMENTS, DEPARTMENT_MAP } from '../shared/departments';
@@ -48,13 +49,13 @@ interface AssistantApiResponse {
 }
 
 const STATE_LABELS: Record<RobotLifecycleState, { label: string; color: string }> = {
-  idle: { label: 'READY', color: '#22E6FF' },
-  listening: { label: 'LISTENING', color: '#38BDF8' },
-  thinking: { label: 'THINKING', color: '#A78BFA' },
-  responding: { label: 'RESPONDING', color: '#22E6FF' },
-  executing: { label: 'EXECUTING', color: '#2EE5A8' },
-  success: { label: 'COMPLETE', color: '#2EE5A8' },
-  error: { label: 'ERROR', color: '#FB7185' },
+  idle: { label: 'READY', color: '#F0EBEB' },
+  listening: { label: 'LISTENING', color: '#A855F7' },
+  thinking: { label: 'THINKING', color: '#D4A87E' },
+  responding: { label: 'RESPONDING', color: '#F0EBEB' },
+  executing: { label: 'EXECUTING', color: '#7DD99A' },
+  success: { label: 'COMPLETE', color: '#7DD99A' },
+  error: { label: 'ERROR', color: '#E67D84' },
 };
 
 const QUICK_PROMPTS = [
@@ -246,7 +247,7 @@ export function WorkspaceLiveAgentWidget({
 
   return (
     <>
-      {/* Glowing Circular Floating Live Agent Button inside the Main Working Dashboard */}
+      {/* Glowing Circular Floating Live Agent Button on Bottom-Right of Dashboard */}
       <AnimatePresence>
         {!isOpen && (
           <motion.div
@@ -257,56 +258,57 @@ export function WorkspaceLiveAgentWidget({
             transition={{ duration: 0.28, ease: OV_EASE }}
             className="fixed bottom-6 right-5 sm:right-6 z-40 group flex items-center gap-3 no-print"
           >
-            {/* Subtle hover label sliding in to the left of the glowing circle */}
+            {/* Unclipped subtle hover label sliding in to the left */}
             <span
               aria-hidden="true"
-              className="pointer-events-none hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#060B16]/95 border border-[rgba(34,230,255,0.28)] text-[11.5px] font-medium text-[#E2F0FF] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.85)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap"
+              className="pointer-events-none hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B0814]/95 border border-[rgba(255,255,255,0.22)] text-[11.5px] font-medium text-[#F0EBEB] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.85)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2EE5A8] shadow-[0_0_8px_#2EE5A8]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7DD99A]" />
               Live Agent
             </span>
 
             <motion.button
               type="button"
-              whileHover={{ scale: 1.08 }}
+              whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.94 }}
               onClick={() => setIsOpen(true)}
               aria-label="Open Live Agent"
               title="Open Live Agent"
-              className="relative w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22E6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#020408]"
+              className="relative w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EBEB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05040A]"
             >
-              {/* Outer pulsing atmospheric glow */}
+              {/* Soft pulsing electric purple atmospheric aura */}
               <motion.span
                 aria-hidden="true"
-                animate={{ scale: [1, 1.16, 1], opacity: [0.65, 0.95, 0.65] }}
+                animate={{ scale: [1, 1.18, 1], opacity: [0.65, 0.98, 0.65] }}
                 transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-2.5 rounded-full blur-xl"
+                className="pointer-events-none absolute -inset-3 rounded-full blur-xl"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(34,230,255,0.52) 0%, rgba(46,229,168,0.22) 42%, rgba(124,107,255,0.34) 68%, transparent 82%)',
+                    'radial-gradient(circle, rgba(168,85,247,0.72) 0%, rgba(124,58,237,0.52) 44%, rgba(79,27,226,0.40) 70%, transparent 86%)',
                 }}
               />
 
-              {/* Rotating luminous conic border ring */}
+              {/* Rotating glowing purple / electric violet ring */}
               <motion.span
                 aria-hidden="true"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
                 className="pointer-events-none absolute inset-0 rounded-full"
                 style={{
                   background:
-                    'conic-gradient(from 0deg, #22E6FF 0deg, #2EE5A8 90deg, #3B82F6 180deg, #7C6BFF 270deg, #22E6FF 360deg)',
-                  boxShadow: '0 0 26px -4px rgba(34,230,255,0.7), 0 0 42px -12px rgba(124,107,255,0.55)',
+                    'conic-gradient(from 0deg, #C4B5FD 0deg, #A855F7 90deg, #4F1BE2 195deg, #7C3AED 285deg, #C4B5FD 360deg)',
+                  boxShadow:
+                    '0 0 28px -4px rgba(168,85,247,0.68), 0 0 46px -10px rgba(79,27,226,0.72)',
                 }}
               />
 
               {/* Deep obsidian circular glass core */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[2.5px] rounded-full bg-[#050A16] shadow-[inset_0_1px_2px_rgba(255,255,255,0.24),inset_0_-8px_18px_rgba(34,230,255,0.18)]"
+                className="pointer-events-none absolute inset-[2.5px] rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.22),inset_0_-8px_18px_rgba(124,58,237,0.16)]"
                 style={{
                   background:
-                    'radial-gradient(circle at 35% 28%, rgba(28,58,96,0.92) 0%, rgba(6,12,24,0.98) 58%, rgba(2,5,12,1) 100%)',
+                    'radial-gradient(circle at 35% 28%, rgba(30,15,68,0.96) 0%, rgba(7,5,15,0.98) 58%, rgba(2,2,7,1) 100%)',
                 }}
               />
 
@@ -315,12 +317,12 @@ export function WorkspaceLiveAgentWidget({
                 <OrventraLogo size={36} showWordmark={false} variant="icon" glow />
               </span>
 
-              {/* Online emerald pulse dot */}
+              {/* Online sage pulse indicator */}
               <span
                 aria-hidden="true"
-                className="absolute top-0.5 right-0.5 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#050A16] border border-[rgba(46,229,168,0.55)]"
+                className="absolute top-0.5 right-0.5 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#020207] border border-[rgba(125,217,154,0.65)]"
               >
-                <span className="h-2 w-2 rounded-full bg-[#2EE5A8] shadow-[0_0_8px_#2EE5A8]" />
+                <span className="h-2 w-2 rounded-full bg-[#7DD99A] shadow-[0_0_8px_#7DD99A]" />
               </span>
             </motion.button>
           </motion.div>
@@ -334,30 +336,33 @@ export function WorkspaceLiveAgentWidget({
             key="ws-live-agent-drawer"
             role="dialog"
             aria-label="ORVENTRA Live Agent Assistant"
-            initial={{ opacity: 0, y: 22, scale: 0.96 }}
+            initial={{ opacity: 0, y: 26, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.96 }}
-            transition={{ duration: 0.28, ease: OV_EASE }}
-            className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[410px] max-h-[min(640px,calc(100svh-5rem))] flex flex-col rounded-3xl border border-[rgba(186,214,255,0.2)] bg-[#060B16]/97 shadow-[0_32px_96px_-20px_rgba(0,0,0,0.96),0_0_48px_-18px_rgba(34,230,255,0.34)] overflow-hidden no-print"
+            exit={{ opacity: 0, y: 18, scale: 0.95 }}
+            transition={{ duration: 0.34, ease: OV_EASE }}
+            style={{ transformOrigin: 'bottom right' }}
+            className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[410px] max-h-[min(640px,calc(100svh-5rem))] flex flex-col rounded-2xl border border-[rgba(255,255,255,0.10)] bg-[#020107]/98 backdrop-blur-xl shadow-[0_32px_96px_-20px_rgba(0,0,0,0.98),0_0_26px_-18px_rgba(124,58,237,0.14)] overflow-hidden no-print"
           >
-            {/* Header + Compact 3D Humanoid Avatar */}
-            <div className="relative border-b border-[rgba(186,214,255,0.12)] px-4 pt-3 pb-2 overflow-hidden">
+            {/* Header + Compact Obsidian Royal Robot Mascot */}
+            <div className="relative border-b border-[rgba(255,255,255,0.08)] px-4 pt-3 pb-2 bg-[#010104] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(ellipse 68% 85% at 50% 42%, rgba(34,230,255,0.18) 0%, rgba(124,107,255,0.08) 52%, transparent 82%)',
+                    'radial-gradient(ellipse 68% 85% at 50% 42%, rgba(124,58,237,0.08) 0%, rgba(79,27,226,0.05) 52%, transparent 82%)',
                 }}
               />
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span
+                  <motion.span
+                    animate={{ scale: [1, 1.28, 1], opacity: [0.75, 1, 0.75] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: stateMeta.color, boxShadow: `0 0 8px ${stateMeta.color}` }}
                     aria-hidden="true"
                   />
-                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#F2F7FF] truncate">
+                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#F0EBEB] truncate">
                     LIVE AGENT · <span style={{ color: stateMeta.color }}>{stateMeta.label}</span>
                   </span>
                 </div>
@@ -369,7 +374,7 @@ export function WorkspaceLiveAgentWidget({
                       onNavigate('live_agent');
                     }}
                     title="Open Full Live Agent Studio"
-                    className="h-7 px-2 rounded-full bg-white/6 hover:bg-white/12 flex items-center gap-1 text-[10px] text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
+                    className="h-7 px-2 rounded-lg bg-[#030208] hover:bg-[#44384E]/50 border border-[rgba(255,255,255,0.10)] flex items-center gap-1 text-[10px] text-[#F0EBEB] hover:text-[#F0EBEB] transition-colors cursor-pointer"
                   >
                     <Maximize2 className="w-3 h-3" />
                     <span>Full</span>
@@ -378,18 +383,18 @@ export function WorkspaceLiveAgentWidget({
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="Close Live Agent"
-                    className="h-7 w-7 rounded-full bg-white/6 hover:bg-white/12 flex items-center justify-center text-[#93A4BD] hover:text-white transition-colors cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#030208] hover:bg-[#44384E]/50 border border-[rgba(255,255,255,0.10)] flex items-center justify-center text-[#9E90A8] hover:text-[#F0EBEB] transition-colors cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
-              <OrventraHumanoid3D variant="compact" state={agentState} className="mt-1" />
+              <IntelligenceOrb variant="compact" state={agentState} className="mt-2" />
             </div>
 
             {/* Live Workspace Snapshot Strip */}
-            <div className="px-4 py-2 bg-[#0A1324]/92 border-b border-[rgba(186,214,255,0.08)] flex items-center justify-between gap-2 text-[10px] font-mono-tech text-[#93A4BD]">
+            <div className="px-4 py-2 bg-[#030208]/90 border-b border-[rgba(255,255,255,0.08)] flex items-center justify-between gap-2 text-[10px] font-mono-tech text-[#9E90A8]">
               <span className="truncate">{workspace?.name || 'Default Workspace'}</span>
               <span className="shrink-0">
                 {stats.total} missions · {stats.approvals} approvals
@@ -397,29 +402,37 @@ export function WorkspaceLiveAgentWidget({
             </div>
 
             {/* Conversation Stream */}
-            <div className="flex-1 min-h-[160px] overflow-y-auto ov-scrollbar px-4 py-3 space-y-3">
+            <div className="flex-1 min-h-[160px] overflow-y-auto ov-scrollbar px-4 py-3 space-y-3 bg-[#020107]">
               {messages.map((m) => (
-                <div
+                <motion.div
                   key={m.id}
+                  initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.28, ease: OV_EASE }}
                   className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[88%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
                       m.role === 'user'
-                        ? 'bg-gradient-to-br from-[#06B6D4]/26 to-[#3B82F6]/26 border border-[#22E6FF]/38 text-[#F2F7FF]'
+                        ? 'bg-[#A855F7]/16 border border-[#A855F7]/34 text-[#F0EBEB]'
                         : m.error
-                          ? 'bg-[#FB7185]/14 border border-[#FB7185]/38 text-[#FECDD3]'
-                          : 'bg-[#0C1424]/94 border border-[rgba(186,214,255,0.12)] text-[#E2E8F0]'
+                          ? 'bg-[#E67D84]/14 border border-[#E67D84]/38 text-[#F0C8CA]'
+                          : 'bg-[#04030A] border border-[rgba(255,255,255,0.09)] text-[#F0EBEB]/92'
                     }`}
                   >
                     {m.content}
                   </div>
                   {m.action && (
-                    <div className="mt-2 max-w-[88%] rounded-xl bg-[#0B1528] border border-[#22E6FF]/35 p-2.5 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#F2F7FF]">
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, delay: 0.06, ease: OV_EASE }}
+                      className="mt-2 max-w-[88%] rounded-xl bg-[#04030A] border border-[#A855F7]/35 p-2.5 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#F0EBEB]">
                         <span>{m.action.label}</span>
                         {m.actionConfirmed && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech text-[#2EE5A8]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-mono-tech text-[#7DD99A]">
                             <CheckCircle2 className="w-3 h-3" />
                             Opened
                           </span>
@@ -429,35 +442,50 @@ export function WorkspaceLiveAgentWidget({
                         <button
                           type="button"
                           onClick={() => confirmAction(m.id, m.action!)}
-                          className="h-7 px-3 rounded-lg bg-white text-[#050811] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer hover:bg-[#EAF8FF] transition-colors"
+                          className="h-7 px-3 rounded-full ov-accent-btn text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                         >
                           Confirm &amp; Open
                           <ArrowRight className="w-3 h-3" />
                         </button>
                       )}
-                    </div>
+                    </motion.div>
                   )}
-                </div>
+                </motion.div>
               ))}
               {busy && (
-                <div className="inline-flex items-center gap-1.5 rounded-2xl bg-[#0C1424] border border-[rgba(186,214,255,0.12)] px-3.5 py-2 text-xs text-[#93A4BD]">
-                  <Sparkles className="w-3 h-3 text-[#A78BFA] animate-pulse" />
-                  Thinking...
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: OV_EASE }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#04030A] border border-[rgba(255,255,255,0.09)] px-3.5 py-2 text-xs text-[#9E90A8]"
+                >
+                  <Sparkles className="w-3 h-3 text-[#A855F7] animate-pulse" />
+                  <span>Thinking</span>
+                  <span className="inline-flex gap-0.5" aria-hidden="true">
+                    {[0, 0.16, 0.32].map((d) => (
+                      <motion.span
+                        key={d}
+                        animate={{ opacity: [0.25, 1, 0.25] }}
+                        transition={{ duration: 1.1, repeat: Infinity, delay: d }}
+                        className="w-1 h-1 rounded-full bg-[#F0EBEB]"
+                      />
+                    ))}
+                  </span>
+                </motion.div>
               )}
               <div ref={endRef} />
             </div>
 
             {/* Quick Prompts */}
             {messages.length <= 2 && (
-              <div className="px-4 pb-2 flex flex-wrap gap-1.5">
+              <div className="px-4 pb-2 flex flex-wrap gap-1.5 bg-[#020107]">
                 {QUICK_PROMPTS.map((q) => (
                   <button
                     key={q}
                     type="button"
                     disabled={busy}
                     onClick={() => void sendMessage(q)}
-                    className="text-[10.5px] px-2.5 py-1 rounded-full bg-[#0D1628] border border-[rgba(186,214,255,0.14)] text-[#CBD5E1] hover:text-white hover:border-[#22E6FF]/45 transition-colors cursor-pointer disabled:opacity-50"
+                    className="text-[10.5px] px-2.5 py-1 rounded-lg bg-[#04030A] border border-[rgba(255,255,255,0.10)] text-[#F0EBEB] hover:text-[#F0EBEB] hover:border-[#A855F7]/45 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -471,9 +499,9 @@ export function WorkspaceLiveAgentWidget({
                 e.preventDefault();
                 void sendMessage(input);
               }}
-              className="p-3 border-t border-[rgba(186,214,255,0.12)] bg-[#050A14] flex items-center gap-2"
+              className="p-3 border-t border-[rgba(255,255,255,0.08)] bg-[#010104] flex items-center gap-2"
             >
-              <MessageSquare className="w-4 h-4 text-[#5C6E8A] shrink-0 ml-1" />
+              <MessageSquare className="w-4 h-4 text-[#6F627A] shrink-0 ml-1" />
               <input
                 ref={inputRef}
                 type="text"
@@ -490,16 +518,18 @@ export function WorkspaceLiveAgentWidget({
                 }}
                 placeholder="Ask your workspace Live Agent..."
                 maxLength={2000}
-                className="flex-1 bg-transparent text-xs text-[#F2F7FF] placeholder-[#5C6E8A] focus:outline-none"
+                className="flex-1 bg-transparent text-xs text-[#F0EBEB] placeholder-[#6F627A] focus:outline-none"
               />
-              <button
+              <motion.button
                 type="submit"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.92 }}
                 disabled={busy || !input.trim()}
                 aria-label="Send message"
-                className="h-8 w-8 rounded-full bg-white text-[#050811] hover:bg-[#EAF8FF] flex items-center justify-center shrink-0 disabled:opacity-40 cursor-pointer transition-colors"
+                className="h-8 w-8 rounded-full ov-accent-btn flex items-center justify-center shrink-0 disabled:opacity-40 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-              </button>
+              </motion.button>
             </form>
           </motion.div>
         )}

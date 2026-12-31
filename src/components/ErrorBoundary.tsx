@@ -25,13 +25,13 @@ export class ErrorBoundary extends Component<
         this.state.message.includes('Loading chunk') ||
         this.state.message.includes('Outdated Optimize Dep');
       return (
-        <div className="min-h-screen bg-[#020408] text-[#F2F7FF] flex items-center justify-center p-6">
-          <div className="ov-hud-frame max-w-md w-full rounded-2xl bg-[#0B101C] border border-[rgba(148,184,255,0.14)] p-8 text-center space-y-4">
-            <AlertTriangle className="w-8 h-8 text-[#FBBF24] mx-auto" />
-            <h1 className="font-display text-xl font-semibold">
+        <div className="min-h-screen bg-[#010104] text-[#F0EBEB] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-2xl bg-[#030208] border border-[rgba(255,255,255,0.12)] p-8 text-center space-y-4 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.94)]">
+            <AlertTriangle className="w-8 h-8 text-[#E8B464] mx-auto" />
+            <h1 className="font-display text-xl font-semibold text-[#F0EBEB]">
               {isChunkErr ? 'Application Updated' : 'Interface Recovery'}
             </h1>
-            <p className="text-xs text-[#94A3B8] leading-relaxed break-words">
+            <p className="text-xs text-[#9E90A8] leading-relaxed break-words">
               {isChunkErr
                 ? 'A module needed to refresh after a recent update. Reload to continue cleanly.'
                 : this.state.message}
@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<
                 }
                 window.location.reload();
               }}
-              className="h-10 px-5 rounded-xl ov-accent-btn ov-border-beam text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="h-10 px-5 rounded-xl ov-accent-btn text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               Reload Application

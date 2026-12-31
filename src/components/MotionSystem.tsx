@@ -3,6 +3,7 @@ import {
   motion,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -26,10 +27,10 @@ export function AmbientCursor({ isDark = true }: { isDark?: boolean }) {
 
   const rawX = useMotionValue(-300);
   const rawY = useMotionValue(-300);
-  const glowX = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.45 });
-  const glowY = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.45 });
-  const ringX = useSpring(rawX, { stiffness: 460, damping: 32, mass: 0.32 });
-  const ringY = useSpring(rawY, { stiffness: 460, damping: 32, mass: 0.32 });
+  const glowX = useSpring(rawX, { stiffness: 72, damping: 24, mass: 0.7 });
+  const glowY = useSpring(rawY, { stiffness: 72, damping: 24, mass: 0.7 });
+  const ringX = useSpring(rawX, { stiffness: 155, damping: 22, mass: 0.55 });
+  const ringY = useSpring(rawY, { stiffness: 155, damping: 22, mass: 0.55 });
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
@@ -67,11 +68,11 @@ export function AmbientCursor({ isDark = true }: { isDark?: boolean }) {
 
   if (!enabled) return null;
 
-  const ringSize = hoverMode === 'interactive' ? 40 : hoverMode === 'card' ? 30 : 20;
+  const haloSize = hoverMode === 'interactive' ? 58 : hoverMode === 'card' ? 42 : 30;
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[60] overflow-hidden no-print" aria-hidden="true">
-      {/* Soft radial cursor aura */}
+      {/* Light airy lavender-gold ambient spotlight */}
       <motion.div
         style={{
           x: glowX,
@@ -79,59 +80,64 @@ export function AmbientCursor({ isDark = true }: { isDark?: boolean }) {
           translateX: '-50%',
           translateY: '-50%',
           background: isDark
-            ? 'radial-gradient(circle, rgba(56,189,248,0.12) 0%, rgba(139,92,246,0.06) 36%, transparent 68%)'
-            : 'radial-gradient(circle, rgba(37,99,235,0.08) 0%, rgba(124,58,237,0.04) 38%, transparent 68%)',
+            ? 'radial-gradient(circle, rgba(233,213,255,0.085) 0%, rgba(196,181,253,0.045) 36%, rgba(245,199,107,0.018) 58%, transparent 74%)'
+            : 'radial-gradient(circle, rgba(167,139,250,0.045) 0%, transparent 68%)',
         }}
         animate={{ opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.25 }}
-        className="fixed top-0 left-0 w-[340px] h-[340px] rounded-full will-change-transform"
+        transition={{ duration: 0.24 }}
+        className="fixed top-0 left-0 w-[260px] h-[260px] rounded-full blur-[16px] will-change-transform"
       />
-      {/* Precision context-aware halo ring */}
+      {/* Light lagging cursor ring — clearly follows pointer & expands smoothly over interactive controls */}
       <motion.div
         style={{
           x: ringX,
           y: ringY,
           translateX: '-50%',
           translateY: '-50%',
+          background:
+            hoverMode === 'interactive'
+              ? isDark
+                ? 'radial-gradient(circle, rgba(233,213,255,0.14) 0%, rgba(196,181,253,0.05) 55%, transparent 78%)'
+                : 'radial-gradient(circle, rgba(167,139,250,0.10) 0%, transparent 76%)'
+              : 'transparent',
+          boxShadow:
+            hoverMode === 'interactive'
+              ? '0 0 22px -2px rgba(216,180,254,0.34), inset 0 0 10px rgba(245,199,107,0.14)'
+              : '0 0 12px -2px rgba(216,180,254,0.20)',
         }}
         animate={{
-          opacity: visible ? (hoverMode === 'interactive' ? 0.9 : 0.45) : 0,
-          width: ringSize,
-          height: ringSize,
+          opacity: visible ? (hoverMode === 'interactive' ? 0.88 : hoverMode === 'card' ? 0.62 : 0.48) : 0,
+          width: haloSize,
+          height: haloSize,
           borderColor:
             hoverMode === 'interactive'
               ? isDark
-                ? 'rgba(56,189,248,0.85)'
-                : 'rgba(37,99,235,0.75)'
+                ? 'rgba(245,233,255,0.58)'
+                : 'rgba(139,92,246,0.42)'
               : isDark
-                ? 'rgba(148,179,235,0.45)'
-                : 'rgba(37,99,235,0.35)',
-          backgroundColor:
-            hoverMode === 'interactive'
-              ? isDark
-                ? 'rgba(56,189,248,0.10)'
-                : 'rgba(37,99,235,0.06)'
-              : 'rgba(0,0,0,0)',
+                ? 'rgba(221,214,254,0.38)'
+                : 'rgba(139,92,246,0.26)',
         }}
-        transition={{ duration: 0.18, ease: OV_EASE }}
-        className="fixed top-0 left-0 rounded-full border will-change-transform"
+        transition={{ duration: 0.24, ease: OV_EASE }}
+        className="fixed top-0 left-0 rounded-full border-[1.25px] blur-[0.25px] will-change-transform"
       />
     </div>
   );
 }
 
 /**
- * Top luminous scroll progress rail.
+ * Top luminous purple-to-gold scroll progress rail.
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 32, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
   return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed top-0 inset-x-0 h-[2px] z-[70] bg-gradient-to-r from-[#22D3EE] via-[#3B82F6] to-[#8B5CF6] shadow-[0_0_12px_rgba(56,189,248,0.75)] pointer-events-none"
-    />
+    <div aria-hidden="true" className="fixed top-0 inset-x-0 h-[3px] z-[70] bg-white/[0.04] pointer-events-none">
+      <motion.div
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="relative h-full w-full bg-gradient-to-r from-[#4F1BE2] via-[#A855F7] to-[#F5C76B] shadow-[0_0_18px_rgba(245,199,107,0.55),0_0_10px_rgba(168,85,247,0.7)]"
+      />
+    </div>
   );
 }
 
@@ -176,6 +182,8 @@ export function MagneticButton({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ x: sx, y: sy }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ duration: 0.14, ease: OV_EASE }}
       className={`inline-flex ${className}`}
     >
       {children}
@@ -207,21 +215,21 @@ export function SplitTextReveal({
       {words.map((word, i) => {
         const animProps = immediate
           ? {
-              initial: { y: '105%', opacity: 0 },
-              animate: { y: '0%', opacity: 1 },
+              initial: { y: '110%', opacity: 0, filter: 'blur(8px)' },
+              animate: { y: '0%', opacity: 1, filter: 'blur(0px)' },
             }
           : {
-              initial: { y: '105%', opacity: 0 },
-              whileInView: { y: '0%', opacity: 1 },
-              viewport: { once: true, amount: 0.2 },
+              initial: { y: '110%', opacity: 0, filter: 'blur(8px)' },
+              whileInView: { y: '0%', opacity: 1, filter: 'blur(0px)' },
+              viewport: { once: true, amount: 0.08 },
             };
         return (
           <span key={`w_${i}`} className="inline-block overflow-hidden align-bottom pb-[0.06em]">
             <motion.span
               {...animProps}
               transition={{
-                duration: 0.62,
-                delay: delay + i * 0.048,
+                duration: 0.78,
+                delay: delay + i * 0.055,
                 ease: OV_EASE,
               }}
               className="inline-block mr-[0.26em] will-change-transform"
@@ -235,21 +243,21 @@ export function SplitTextReveal({
         const idx = words.length + i;
         const animProps = immediate
           ? {
-              initial: { y: '105%', opacity: 0 },
-              animate: { y: '0%', opacity: 1 },
+              initial: { y: '110%', opacity: 0, filter: 'blur(8px)' },
+              animate: { y: '0%', opacity: 1, filter: 'blur(0px)' },
             }
           : {
-              initial: { y: '105%', opacity: 0 },
-              whileInView: { y: '0%', opacity: 1 },
-              viewport: { once: true, amount: 0.2 },
+              initial: { y: '110%', opacity: 0, filter: 'blur(8px)' },
+              whileInView: { y: '0%', opacity: 1, filter: 'blur(0px)' },
+              viewport: { once: true, amount: 0.08 },
             };
         return (
           <span key={`tw_${i}`} className="inline-block overflow-hidden align-bottom pb-[0.06em]">
             <motion.span
               {...animProps}
               transition={{
-                duration: 0.66,
-                delay: delay + idx * 0.05,
+                duration: 0.82,
+                delay: delay + idx * 0.055,
                 ease: OV_EASE,
               }}
               className="inline-block mr-[0.26em] ov-gradient-text will-change-transform"
@@ -295,7 +303,7 @@ export function CountUpMetric({
   value,
   suffix = '',
   prefix = '',
-  duration = 750,
+  duration = 1350,
 }: {
   value: number;
   suffix?: string;
@@ -303,7 +311,7 @@ export function CountUpMetric({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.08 });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -339,9 +347,9 @@ export function CountUpMetric({
 export function SpotlightCard({
   children,
   className = '',
-  glowColor = 'rgba(56, 189, 248, 0.16)',
-  borderGlow = 'rgba(56, 189, 248, 0.55)',
-  maxTilt = 4,
+  glowColor = 'rgba(168, 85, 247, 0.08)',
+  borderGlow = 'rgba(168, 85, 247, 0.32)',
+  maxTilt = 3,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -426,3 +434,140 @@ export function SpotlightCard({
     </motion.div>
   );
 }
+
+/**
+ * Masked editorial line reveal with blur-to-sharp fade for cinematic hero headlines and chapter titles.
+ */
+export function CinematicLineReveal({
+  children,
+  delay = 0,
+  immediate = false,
+  className = '',
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  immediate?: boolean;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <span className={`block ${className}`}>{children}</span>;
+  }
+
+  const animProps = immediate
+    ? {
+        initial: { y: '115%', opacity: 0, filter: 'blur(12px)' },
+        animate: { y: '0%', opacity: 1, filter: 'blur(0px)' },
+      }
+    : {
+        initial: { y: '115%', opacity: 0, filter: 'blur(12px)' },
+        whileInView: { y: '0%', opacity: 1, filter: 'blur(0px)' },
+        viewport: { once: true, amount: 0.08 },
+      };
+
+  return (
+    <span className={`block overflow-hidden pb-[0.08em] -mb-[0.08em] ${className}`}>
+      <motion.span
+        {...animProps}
+        transition={{ duration: 0.9, delay, ease: OV_EASE }}
+        className="block will-change-transform"
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+/**
+ * Sophisticated clip-path curtain reveal with inner scale settle for images & media panels.
+ */
+export function ImageCurtainReveal({
+  src,
+  alt,
+  className = '',
+  imgClassName = '',
+  delay = 0,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  imgClassName?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ clipPath: 'inset(12% 0% 0% 0% round 16px)', opacity: 0.2 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.92, delay, ease: OV_EASE }}
+      className={`ov-image-frame relative overflow-hidden ${className}`}
+    >
+      <motion.img
+        src={src}
+        alt={alt}
+        initial={{ scale: 1.09 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.15, delay, ease: OV_EASE }}
+        className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
+      />
+    </motion.div>
+  );
+}
+
+/**
+ * Carefully timed staggered grid container for dashboard KPIs, module cards, and listings.
+ */
+export function StaggerGrid({
+  children,
+  className = '',
+  stagger = 0.055,
+  delay = 0.04,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  stagger?: number;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: stagger, delayChildren: delay },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 16 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.52, ease: OV_EASE },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+

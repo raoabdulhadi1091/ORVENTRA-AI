@@ -28,7 +28,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'AI Agents',
     tag: '15 Specialists',
     description: 'Dedicated department agents with custom instructions, tone controls, and direct task routing.',
-    accent: '#22E6FF',
+    accent: '#A855F7',
     icon: Bot,
   },
   {
@@ -36,7 +36,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Research',
     tag: 'Deep Briefs',
     description: 'Multi-step research synthesis combining submitted context with structured citations.',
-    accent: '#38BDF8',
+    accent: '#F0EBEB',
     icon: Sparkles,
   },
   {
@@ -44,7 +44,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Web Intelligence',
     tag: 'Live Grounding',
     description: 'Current web search and URL extraction for up-to-date market and technical signals.',
-    accent: '#60A5FA',
+    accent: '#C4B5FD',
     icon: Globe,
   },
   {
@@ -52,7 +52,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Document Analysis',
     tag: 'PDF & OCR',
     description: 'Parses uploaded PDFs, reports, and text artifacts directly into structured workspace records.',
-    accent: '#7C6BFF',
+    accent: '#7C3AED',
     icon: FileSearch,
   },
   {
@@ -60,7 +60,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Task Automation',
     tag: 'Event Driven',
     description: 'Repeatable mission execution with optional human approval gates before key waves.',
-    accent: '#2EE5A8',
+    accent: '#7DD99A',
     icon: Workflow,
   },
   {
@@ -68,7 +68,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Data Processing',
     tag: 'CSV & XLSX',
     description: 'Profiles uploaded spreadsheets for distributions, correlations, and executive summaries.',
-    accent: '#34D399',
+    accent: '#BBA182',
     icon: BarChart3,
   },
   {
@@ -76,7 +76,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'AI Coordination',
     tag: 'Master Planner',
     description: 'Decomposes complex goals into dependency-ordered subtasks dispatched across parallel waves.',
-    accent: '#818CF8',
+    accent: '#B794F6',
     icon: Network,
   },
   {
@@ -84,7 +84,7 @@ const ORBIT_ITEMS: OrbitItem[] = [
     label: 'Intelligent Workflows',
     tag: 'Task Flows',
     description: 'Visual studio pipelines connecting triggers, specialist agents, and exportable deliverables.',
-    accent: '#22D3EE',
+    accent: '#C48458',
     icon: GitBranch,
   },
 ];
@@ -219,10 +219,10 @@ export function OrbitalCards3D() {
         >
           <defs>
             <linearGradient id="ovOrbitStroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="rgba(34,230,255,0.08)" />
-              <stop offset="35%" stopColor="rgba(34,230,255,0.55)" />
-              <stop offset="70%" stopColor="rgba(124,107,255,0.55)" />
-              <stop offset="100%" stopColor="rgba(124,107,255,0.08)" />
+              <stop offset="0%" stopColor="rgba(124,58,237,0.08)" />
+              <stop offset="35%" stopColor="rgba(124,58,237,0.5)" />
+              <stop offset="70%" stopColor="rgba(168,85,247,0.45)" />
+              <stop offset="100%" stopColor="rgba(168,85,247,0.08)" />
             </linearGradient>
           </defs>
           <ellipse
@@ -241,7 +241,7 @@ export function OrbitalCards3D() {
             rx="275"
             ry="94"
             fill="none"
-            stroke="rgba(59,130,246,0.22)"
+            stroke="rgba(255,255,255,0.16)"
             strokeWidth="1"
           />
         </svg>
@@ -251,26 +251,26 @@ export function OrbitalCards3D() {
           className="relative z-20 flex flex-col items-center justify-center text-center pointer-events-none px-5 py-5 rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(6,10,19,0.94) 0%, rgba(6,10,19,0.68) 62%, transparent 100%)',
+              'radial-gradient(circle, rgba(2,1,6,0.96) 0%, rgba(2,1,6,0.72) 62%, transparent 100%)',
           }}
         >
           <div className="relative mb-2">
             <span
               aria-hidden="true"
-              className="absolute -inset-4 rounded-full blur-2xl opacity-55"
+              className="absolute -inset-4 rounded-full blur-2xl opacity-40"
               style={{ backgroundColor: activeItem.accent }}
             />
             <div className="relative">
               <OrventraLogo size={42} showWordmark={false} />
             </div>
           </div>
-          <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#22E6FF] uppercase">
+          <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#A855F7] uppercase">
             Central Core
           </span>
-          <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F2F7FF] tracking-tight mt-0.5">
+          <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F0EBEB] tracking-tight mt-0.5">
             ORVENTRA AI
           </h3>
-          <p className="text-[11px] text-[#93A4BD] mt-0.5 max-w-[165px]">
+          <p className="text-[11px] text-[#9E90A8] mt-0.5 max-w-[165px]">
             {isPaused ? 'Paused — drag or inspect' : '8 interconnected systems'}
           </p>
         </div>
@@ -296,16 +296,16 @@ export function OrbitalCards3D() {
                 }}
                 onMouseEnter={() => setActiveIdx(idx)}
                 style={{
-                  borderColor: isSelected ? `${item.accent}88` : 'rgba(186,214,255,0.16)',
+                  borderColor: isSelected ? `${item.accent}88` : 'rgba(255,255,255,0.14)',
                   boxShadow: isSelected
-                    ? `0 20px 44px -18px ${item.accent}66, inset 0 1px 0 rgba(255,255,255,0.14)`
-                    : '0 18px 40px -22px rgba(0,0,0,0.88), inset 0 1px 0 rgba(226,240,255,0.08)',
+                    ? `0 20px 44px -18px ${item.accent}52, inset 0 1px 0 rgba(255,255,255,0.12)`
+                    : '0 18px 40px -22px rgba(0,0,0,0.88), inset 0 1px 0 rgba(255,255,255,0.06)',
                 }}
-                className="pointer-events-auto absolute w-[150px] sm:w-[178px] rounded-2xl bg-[#070C17]/88 border px-3.5 py-3 text-left backdrop-blur-xl transition-[border-color,box-shadow] duration-200 cursor-pointer will-change-transform"
+                className="pointer-events-auto absolute w-[150px] sm:w-[178px] rounded-xl bg-[#020107]/96 border px-3.5 py-3 text-left backdrop-blur-lg transition-[border-color,box-shadow] duration-200 cursor-pointer will-change-transform"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className="w-8 h-8 rounded-lg flex items-center justify-center border border-white/10"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center border border-[rgba(255,255,255,0.12)]"
                     style={{
                       backgroundColor: `${item.accent}1A`,
                       color: item.accent,
@@ -319,10 +319,10 @@ export function OrbitalCards3D() {
                     aria-hidden="true"
                   />
                 </div>
-                <div className="font-display text-xs sm:text-[13px] font-semibold text-[#F2F7FF] leading-tight">
+                <div className="font-display text-xs sm:text-[13px] font-semibold text-[#F0EBEB] leading-tight">
                   {item.label}
                 </div>
-                <div className="font-mono-tech text-[10px] text-[#93A4BD] mt-1">{item.tag}</div>
+                <div className="font-mono-tech text-[10px] text-[#9E90A8] mt-1">{item.tag}</div>
               </button>
             );
           })}
@@ -338,18 +338,18 @@ export function OrbitalCards3D() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.24, ease: OV_EASE }}
-            className="rounded-2xl bg-[#070C17]/84 border p-4 sm:p-5 flex items-start gap-4 backdrop-blur-xl"
+            className="rounded-xl bg-[#020107]/96 border p-4 sm:p-5 flex items-start gap-4"
             style={{ borderColor: `${activeItem.accent}42` }}
           >
             <div
-              className="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center border border-white/10"
+              className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center border border-[rgba(255,255,255,0.12)]"
               style={{ backgroundColor: `${activeItem.accent}18`, color: activeItem.accent }}
             >
               <ActiveIcon className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="font-display text-sm sm:text-base font-semibold text-[#F2F7FF]">
+                <h4 className="font-display text-sm sm:text-base font-semibold text-[#F0EBEB]">
                   {activeItem.label}
                 </h4>
                 <span
@@ -359,7 +359,7 @@ export function OrbitalCards3D() {
                   {activeItem.tag}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#93A4BD] mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#9E90A8] mt-1 leading-relaxed">
                 {activeItem.description}
               </p>
             </div>

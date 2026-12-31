@@ -94,7 +94,7 @@ export function AgentOpsResourcePanel({
                   cy="50"
                   r={radius}
                   fill="none"
-                  stroke="rgba(56,189,248,0.12)"
+                  stroke="rgba(124,58,237,0.16)"
                   strokeWidth="7"
                 />
                 <circle
@@ -102,7 +102,7 @@ export function AgentOpsResourcePanel({
                   cy="50"
                   r={radius}
                   fill="none"
-                  stroke="#22D3EE"
+                  stroke="#A855F7"
                   strokeWidth="7"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -151,7 +151,7 @@ export function AgentOpsResourcePanel({
                   onClick={() => setTokenBudget(cap)}
                   className={`flex-1 py-1 rounded text-[10px] font-mono-tech border cursor-pointer ${
                     tokenBudget === cap
-                      ? 'border-[var(--ov-accent)] text-[var(--ov-accent)] bg-[#22D3EE]/10'
+                      ? 'border-[var(--ov-accent)] text-[var(--ov-accent)] bg-[#A855F7]/12'
                       : 'border-[var(--ov-border)] text-[var(--ov-text-muted)]'
                   }`}
                 >
@@ -179,8 +179,8 @@ export function AgentOpsResourcePanel({
                   <Area
                     type="monotone"
                     dataKey="tokens"
-                    stroke="#22D3EE"
-                    fill="#22D3EE"
+                    stroke="#A855F7"
+                    fill="#A855F7"
                     fillOpacity={0.14}
                     strokeWidth={1.5}
                     isAnimationActive={false}
@@ -230,7 +230,7 @@ export function AgentOpsResourcePanel({
             </div>
             <div className="h-1.5 rounded-full bg-[var(--ov-bg-secondary)] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#22D3EE] to-[#6366F1]"
+                className="h-full bg-gradient-to-r from-[#44384E] via-[#A855F7] to-[#F0EBEB]"
                 style={{ width: `${Math.max(metrics.totalCostUsd > 0 ? 3 : 0, costPct)}%` }}
               />
             </div>

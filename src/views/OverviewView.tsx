@@ -16,7 +16,7 @@ import type { MissionRecord, NavSection, ServerHealthResponse } from '../shared/
 import type { OpsSummaryMetrics } from '../lib/agentOpsMetrics';
 import { formatRelativeTime } from '../lib/firestoreStore';
 import { DeptIcon } from '../components/DeptIcon';
-import { CountUpMetric, OV_EASE, SpotlightCard } from '../components/MotionSystem';
+import { CountUpMetric, OV_EASE, SpotlightCard, StaggerGrid, StaggerItem } from '../components/MotionSystem';
 
 function RingGauge({
   value,
@@ -210,102 +210,115 @@ export function OverviewView({
         </div>
       </div>
 
-      {/* Top KPI Row */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <SpotlightCard maxTilt={4} className="rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive">
-          <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
-            Agent Utilization
-          </div>
-          <RingGauge
-            value={utilizationPct}
-            color="var(--ov-accent)"
-            label={`${enabledAgents.length} / ${DEPARTMENTS.length} Enabled`}
-            sublabel={`${engagedAgentsCount} active in history`}
-          />
-        </SpotlightCard>
+      {/* Top KPI Row with Staggered Choreographed Entrance */}
+      <StaggerGrid stagger={0.07} delay={0.05} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <StaggerItem>
+          <SpotlightCard maxTilt={3.5} className="h-full rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive">
+            <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
+              Agent Utilization
+            </div>
+            <RingGauge
+              value={utilizationPct}
+              color="var(--ov-accent)"
+              label={`${enabledAgents.length} / ${DEPARTMENTS.length} Enabled`}
+              sublabel={`${engagedAgentsCount} active in history`}
+            />
+          </SpotlightCard>
+        </StaggerItem>
 
-        <SpotlightCard
-          maxTilt={4}
-          glowColor="rgba(52, 211, 153, 0.14)"
-          borderGlow="rgba(52, 211, 153, 0.55)"
-          className="rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive"
-        >
-          <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
-            Overall Performance
-          </div>
-          <RingGauge
-            value={overallPerformancePct}
-            color="var(--ov-emerald)"
-            label={avgQualityScore !== null ? 'Verifier Score' : 'Task Reliability'}
-            sublabel={
-              scoredMissions.length > 0
-                ? `Avg across ${scoredMissions.length} missions`
-                : `${metrics.completedTasks} settled tasks`
-            }
-          />
-        </SpotlightCard>
+        <StaggerItem>
+          <SpotlightCard
+            maxTilt={3.5}
+            glowColor="rgba(125,217,154, 0.08)"
+            borderGlow="rgba(125,217,154, 0.34)"
+            className="h-full rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive"
+          >
+            <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
+              Overall Performance
+            </div>
+            <RingGauge
+              value={overallPerformancePct}
+              color="var(--ov-emerald)"
+              label={avgQualityScore !== null ? 'Verifier Score' : 'Task Reliability'}
+              sublabel={
+                scoredMissions.length > 0
+                  ? `Avg across ${scoredMissions.length} missions`
+                  : `${metrics.completedTasks} settled tasks`
+              }
+            />
+          </SpotlightCard>
+        </StaggerItem>
 
-        <SpotlightCard
-          maxTilt={4}
-          glowColor="rgba(139, 92, 246, 0.14)"
-          borderGlow="rgba(139, 92, 246, 0.55)"
-          className="rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive flex flex-col justify-between"
-        >
-          <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
-            Autonomous Scores
-          </div>
-          <div className="space-y-2.5 text-xs">
-            {[
-              { label: 'Task Success', pct: taskCompletionPct, color: 'var(--ov-accent)' },
-              {
-                label: 'Citation Grounding',
-                pct: groundingPct,
-                color: 'var(--ov-blue)',
-                hint: `${citationCount} refs`,
-              },
-              { label: 'Token Budget Used', pct: metrics.tokenUsagePct, color: 'var(--ov-emerald)' },
-            ].map((bar, idx) => (
-              <div key={bar.label} className="space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-[var(--ov-text-muted)]">{bar.label}</span>
-                  <span className="font-mono-tech text-[var(--ov-text)] font-medium tabular-nums">
-                    {bar.pct}%{bar.hint ? ` · ${bar.hint}` : ''}
-                  </span>
+        <StaggerItem>
+          <SpotlightCard
+            maxTilt={3.5}
+            glowColor="rgba(168,85,247, 0.08)"
+            borderGlow="rgba(168,85,247, 0.34)"
+            className="h-full rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive flex flex-col justify-between"
+          >
+            <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
+              Autonomous Scores
+            </div>
+            <div className="space-y-2.5 text-xs">
+              {[
+                { label: 'Task Success', pct: taskCompletionPct, color: 'var(--ov-accent)' },
+                {
+                  label: 'Citation Grounding',
+                  pct: groundingPct,
+                  color: 'var(--ov-blue)',
+                  hint: `${citationCount} refs`,
+                },
+                { label: 'Token Budget Used', pct: metrics.tokenUsagePct, color: 'var(--ov-emerald)' },
+              ].map((bar, idx) => (
+                <div key={bar.label} className="space-y-1">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[var(--ov-text-muted)]">{bar.label}</span>
+                    <span className="font-mono-tech text-[var(--ov-text)] font-medium tabular-nums">
+                      {bar.pct}%{bar.hint ? ` · ${bar.hint}` : ''}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[var(--ov-track)] overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${bar.pct}%` }}
+                      transition={{ duration: 0.9, delay: 0.16 + idx * 0.1, ease: OV_EASE }}
+                      className="relative h-full rounded-full ov-shimmer-bar overflow-hidden"
+                      style={{ backgroundColor: bar.color }}
+                    />
+                  </div>
                 </div>
-                <div className="h-1.5 rounded-full bg-[var(--ov-track)] overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${bar.pct}%` }}
-                    transition={{ duration: 0.8, delay: idx * 0.08, ease: OV_EASE }}
-                    className="relative h-full rounded-full ov-shimmer-bar overflow-hidden"
-                    style={{ backgroundColor: bar.color }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </SpotlightCard>
+              ))}
+            </div>
+          </SpotlightCard>
+        </StaggerItem>
 
-        <SpotlightCard
-          maxTilt={4}
-          glowColor="rgba(59, 130, 246, 0.14)"
-          borderGlow="rgba(59, 130, 246, 0.55)"
-          className="rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive"
-        >
-          <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
-            Task Completion
-          </div>
-          <RingGauge
-            value={taskCompletionPct}
-            color="var(--ov-blue)"
-            label={`${metrics.completedTasks} / ${metrics.totalTasks || 0} Done`}
-            sublabel={`${metrics.failedTasks} failed · ${metrics.pendingApprovals} pending`}
-          />
-        </SpotlightCard>
-      </section>
+        <StaggerItem>
+          <SpotlightCard
+            maxTilt={3.5}
+            glowColor="rgba(124,58,237, 0.08)"
+            borderGlow="rgba(124,58,237, 0.34)"
+            className="h-full rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] p-5 ov-panel-interactive"
+          >
+            <div className="text-xs font-medium text-[var(--ov-text-muted)] mb-3">
+              Task Completion
+            </div>
+            <RingGauge
+              value={taskCompletionPct}
+              color="var(--ov-blue)"
+              label={`${metrics.completedTasks} / ${metrics.totalTasks || 0} Done`}
+              sublabel={`${metrics.failedTasks} failed · ${metrics.pendingApprovals} pending`}
+            />
+          </SpotlightCard>
+        </StaggerItem>
+      </StaggerGrid>
 
       {/* Center Hero Visualization + Right Rail */}
-      <section className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.56, delay: 0.24, ease: OV_EASE }}
+        className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch"
+      >
         {/* Center Hero Visualization Card */}
         <div className="xl:col-span-8 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] flex flex-col overflow-hidden min-h-[480px]">
           <div className="px-5 py-3.5 border-b border-[var(--ov-border)] flex items-center justify-between gap-3">
@@ -333,7 +346,7 @@ export function OverviewView({
               className="ov-drift absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 50%, rgba(56,189,248,0.16) 0%, rgba(139,92,246,0.08) 34%, transparent 66%)',
+                  'radial-gradient(circle at 50% 50%, rgba(124,58,237,0.16) 0%, rgba(168,85,247,0.08) 34%, transparent 66%)',
               }}
             />
 
@@ -645,7 +658,7 @@ export function OverviewView({
             )}
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

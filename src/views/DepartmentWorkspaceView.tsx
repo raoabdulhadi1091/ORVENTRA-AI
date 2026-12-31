@@ -331,7 +331,7 @@ export function DepartmentWorkspaceView({
                   type="checkbox"
                   checked={useSearch}
                   onChange={(e) => setUseSearch(e.target.checked)}
-                  className="accent-[#38BDF8]"
+                  className="accent-[#A855F7]"
                 />
                 Web Grounding
               </label>
@@ -340,7 +340,7 @@ export function DepartmentWorkspaceView({
                 type="button"
                 disabled={running || !prompt.trim()}
                 onClick={() => void handleRun()}
-                className="h-10 px-5 rounded-xl text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 hover:brightness-105 disabled:opacity-55 cursor-pointer ml-auto"
+                className="h-10 px-5 rounded-xl text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 hover:brightness-105 disabled:opacity-55 cursor-pointer ml-auto"
                 style={{ backgroundColor: dept.accentHex }}
               >
                 {running ? (
@@ -500,7 +500,7 @@ export function DepartmentWorkspaceView({
               type="checkbox"
               checked={enabled}
               onChange={(e) => setEnabled(e.target.checked)}
-              className="w-4 h-4 accent-[#38BDF8]"
+              className="w-4 h-4 accent-[#A855F7]"
             />
           </label>
 
@@ -537,7 +537,7 @@ export function DepartmentWorkspaceView({
           <button
             type="submit"
             disabled={savingCfg}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             {savingCfg ? 'Saving...' : 'Save Configuration'}

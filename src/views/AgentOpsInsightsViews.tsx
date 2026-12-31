@@ -159,7 +159,7 @@ export function ErrorAnalyticsView({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-tech">
         <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Total Failures</div>
-          <div className="text-2xl font-semibold text-[#FB7185] mt-1 tabular-nums">{failures.length}</div>
+          <div className="text-2xl font-semibold text-[#E67D84] mt-1 tabular-nums">{failures.length}</div>
         </div>
         <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Failed Missions</div>
@@ -221,11 +221,11 @@ export function ErrorAnalyticsView({
             <div className="h-[220px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byAgent.slice(0, 8)}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-                  <XAxis dataKey="actor" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                  <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
-                  <Bar dataKey="count" fill="#FB7185" radius={[3, 3, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+                  <XAxis dataKey="actor" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                  <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
+                  <Bar dataKey="count" fill="#E67D84" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -235,7 +235,7 @@ export function ErrorAnalyticsView({
             {filtered.map((f) => (
               <div key={f.id} className="p-3.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-mono-tech text-[10px] text-[#FB7185] uppercase">
+                  <div className="font-mono-tech text-[10px] text-[#E67D84] uppercase">
                     {f.scope} · {f.actor} · {f.time}
                   </div>
                   <p className="text-xs text-[var(--ov-text)] mt-1 break-words">{f.message}</p>
@@ -262,10 +262,10 @@ export function ToolAnalyticsView({ metrics }: { metrics: OpsSummaryMetrics }) {
   const tools = useMemo(() => {
     const groups = [
       { tool: 'Search & URL Intel', depts: ['research', 'opportunities', 'marketing', 'business', 'quality'], color: '#F472B6' },
-      { tool: 'Document & OCR', depts: ['documents', 'vision'], color: '#FACC15' },
-      { tool: 'Data Profiling', depts: ['data', 'finance'], color: '#A78BFA' },
-      { tool: 'Code & Architecture', depts: ['engineering', 'automation', 'projects'], color: '#4ADE80' },
-      { tool: 'Security & Knowledge', depts: ['security', 'knowledge'], color: '#38BDF8' },
+      { tool: 'Document & OCR', depts: ['documents', 'vision'], color: '#E8B464' },
+      { tool: 'Data Profiling', depts: ['data', 'finance'], color: '#C4B5FD' },
+      { tool: 'Code & Architecture', depts: ['engineering', 'automation', 'projects'], color: '#7DD99A' },
+      { tool: 'Security & Knowledge', depts: ['security', 'knowledge'], color: '#A855F7' },
     ];
     return groups.map((g) => {
       let runs = 0;
@@ -305,10 +305,10 @@ export function ToolAnalyticsView({ metrics }: { metrics: OpsSummaryMetrics }) {
         <div className="h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={tools}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-              <XAxis dataKey="tool" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <YAxis allowDecimals={false} tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+              <XAxis dataKey="tool" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <YAxis allowDecimals={false} tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
               <Bar dataKey="runs" radius={[4, 4, 0, 0]}>
                 {tools.map((t) => (
                   <Cell key={t.tool} fill={t.color} />
@@ -336,7 +336,7 @@ export function ToolAnalyticsView({ metrics }: { metrics: OpsSummaryMetrics }) {
                   {t.tool}
                 </td>
                 <td className="py-2.5 px-3 text-right tabular-nums text-[var(--ov-text)]">{t.runs}</td>
-                <td className="py-2.5 px-3 text-right tabular-nums text-[#34D399]">
+                <td className="py-2.5 px-3 text-right tabular-nums text-[#7DD99A]">
                   {t.runs > 0 ? `${t.successRate}%` : '—'}
                 </td>
                 <td className="py-2.5 px-3 text-right tabular-nums text-[var(--ov-text-muted)]">
@@ -468,7 +468,7 @@ export function CostOptimizerView({ metrics }: { metrics: OpsSummaryMetrics }) {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono-tech">
         <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Est. Total Cost</div>
-          <div className="text-2xl font-semibold text-[#22D3EE] tabular-nums mt-1">
+          <div className="text-2xl font-semibold text-[#A855F7] tabular-nums mt-1">
             ${projectedTotal.toFixed(4)}
           </div>
         </div>
@@ -480,7 +480,7 @@ export function CostOptimizerView({ metrics }: { metrics: OpsSummaryMetrics }) {
         </div>
         <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Budget Remaining</div>
-          <div className="text-2xl font-semibold text-[#34D399] tabular-nums mt-1">
+          <div className="text-2xl font-semibold text-[#7DD99A] tabular-nums mt-1">
             ${Math.max(0, monthlyBudget - projectedTotal).toFixed(2)}
           </div>
         </div>
@@ -505,10 +505,10 @@ export function CostOptimizerView({ metrics }: { metrics: OpsSummaryMetrics }) {
         <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={byAgent.slice(0, 10)}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-              <XAxis dataKey="name" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <YAxis tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+              <XAxis dataKey="name" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <YAxis tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
               <Bar dataKey="tokens" radius={[3, 3, 0, 0]}>
                 {byAgent.slice(0, 10).map((e) => (
                   <Cell key={e.name} fill={e.color} />
@@ -563,11 +563,11 @@ export function CostForecastView({ metrics }: { metrics: OpsSummaryMetrics }) {
           <div className="h-[240px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={metrics.dailySeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-                <XAxis dataKey="day" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                <YAxis tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
-                <Area type="monotone" dataKey="cost" stroke="#38BDF8" fill="#38BDF8" fillOpacity={0.14} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+                <XAxis dataKey="day" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                <YAxis tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
+                <Area type="monotone" dataKey="cost" stroke="#A855F7" fill="#A855F7" fillOpacity={0.14} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -762,7 +762,7 @@ export function AgentPerformanceView({ metrics }: { metrics: OpsSummaryMetrics }
         <div className="grid sm:grid-cols-2 gap-3 text-xs">
           {mostReliable && (
             <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
-              <div className="font-mono-tech text-[10px] uppercase text-[#34D399]">Top Reliability</div>
+              <div className="font-mono-tech text-[10px] uppercase text-[#7DD99A]">Top Reliability</div>
               <div className="mt-1 text-[var(--ov-text)]">
                 <strong>{mostReliable.name}</strong> — {mostReliable.successRate}% success across {mostReliable.totalTasks} task(s).
               </div>
@@ -770,7 +770,7 @@ export function AgentPerformanceView({ metrics }: { metrics: OpsSummaryMetrics }
           )}
           {slowest && (
             <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
-              <div className="font-mono-tech text-[10px] uppercase text-[#FACC15]">Highest Latency</div>
+              <div className="font-mono-tech text-[10px] uppercase text-[#E8B464]">Highest Latency</div>
               <div className="mt-1 text-[var(--ov-text)]">
                 <strong>{slowest.name}</strong> — {((slowest.avgLatencyMs || 0) / 1000).toFixed(1)}s avg execution time.
               </div>
@@ -786,12 +786,12 @@ export function AgentPerformanceView({ metrics }: { metrics: OpsSummaryMetrics }
         <div className="h-[230px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-              <XAxis dataKey="name" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <YAxis tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-              <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
-              <Bar dataKey="tasks" name="Tasks" fill="#38BDF8" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="latencySec" name="Avg Latency (s)" fill="#7C6BFF" radius={[3, 3, 0, 0]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+              <XAxis dataKey="name" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <YAxis tick={{ fill: '#9E90A8', fontSize: 10 }} />
+              <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
+              <Bar dataKey="tasks" name="Tasks" fill="#A855F7" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="latencySec" name="Avg Latency (s)" fill="#7C3AED" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -812,12 +812,12 @@ export function AgentPerformanceView({ metrics }: { metrics: OpsSummaryMetrics }
           <tbody className="divide-y divide-[var(--ov-border)]">
             {rows.map((ag) => (
               <tr key={ag.id} className="hover:bg-[var(--ov-surface-elevated)]/45">
-                <td className="py-2.5 px-3 font-medium" style={{ color: ag.enabled ? ag.accentHex : '#536680' }}>
+                <td className="py-2.5 px-3 font-medium" style={{ color: ag.enabled ? ag.accentHex : '#6F627A' }}>
                   {ag.name}
                 </td>
                 <td className="py-2.5 px-3 uppercase text-[10px] text-[var(--ov-text-muted)]">{ag.status}</td>
                 <td className="py-2.5 px-3 text-right tabular-nums text-[var(--ov-text)]">{ag.totalTasks}</td>
-                <td className="py-2.5 px-3 text-right tabular-nums text-[#34D399]">
+                <td className="py-2.5 px-3 text-right tabular-nums text-[#7DD99A]">
                   {ag.successRate !== null ? `${ag.successRate}%` : '—'}
                 </td>
                 <td className="py-2.5 px-3 text-right tabular-nums text-[var(--ov-text-muted)]">
@@ -889,9 +889,9 @@ export function HallucinationDetectionView({
               <div key={idx} className="p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5 min-w-0">
                   {unverified ? (
-                    <ShieldAlert className="w-4 h-4 text-[#FACC15] shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-4 h-4 text-[#E8B464] shrink-0 mt-0.5" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#7DD99A] shrink-0 mt-0.5" />
                   )}
                   <div className="min-w-0">
                     <div className="text-xs font-medium text-[var(--ov-text)] truncate">{c.title}</div>
@@ -905,7 +905,7 @@ export function HallucinationDetectionView({
                   {typeof c.qualityScore === 'number' ? (
                     <span className="text-[var(--ov-accent)] mr-3">Quality {c.qualityScore}/100</span>
                   ) : null}
-                  <span className={unverified ? 'text-[#FACC15]' : 'text-[#34D399]'}>
+                  <span className={unverified ? 'text-[#E8B464]' : 'text-[#7DD99A]'}>
                     {unverified ? 'Verify Independently' : 'Source-Backed'}
                   </span>
                 </div>
@@ -970,7 +970,7 @@ export function OpenTelemetryView({ missions }: { missions: MissionRecord[] }) {
             return (
               <div key={t.id} className="grid grid-cols-12 items-center gap-3">
                 <div className="col-span-4 truncate text-[var(--ov-text)]">
-                  <span style={{ color: dept?.accentHex || '#22D3EE' }}>{dept?.shortName || t.departmentId}</span>
+                  <span style={{ color: dept?.accentHex || '#A855F7' }}>{dept?.shortName || t.departmentId}</span>
                   <span className="text-[var(--ov-text-subtle)]"> · {t.id}</span>
                 </div>
                 <div className="col-span-6 h-5 rounded bg-[var(--ov-bg-secondary)] relative overflow-hidden">
@@ -979,7 +979,7 @@ export function OpenTelemetryView({ missions }: { missions: MissionRecord[] }) {
                     style={{
                       left: `${Math.min(92, leftPct)}%`,
                       width: `${Math.min(100 - leftPct, widthPct)}%`,
-                      backgroundColor: t.status === 'failed' ? '#FB7185' : dept?.accentHex || '#22D3EE',
+                      backgroundColor: t.status === 'failed' ? '#E67D84' : dept?.accentHex || '#A855F7',
                       opacity: 0.78,
                     }}
                   />
@@ -1027,13 +1027,13 @@ export function OutcomeMetricsView({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono-tech">
         <div className="p-4 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Completion Rate</div>
-          <div className="text-2xl font-semibold text-[#34D399] mt-1 tabular-nums">
+          <div className="text-2xl font-semibold text-[#7DD99A] mt-1 tabular-nums">
             {completionRate !== null ? `${completionRate}%` : '—'}
           </div>
         </div>
         <div className="p-4 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Avg Verifier Score</div>
-          <div className="text-2xl font-semibold text-[#22D3EE] mt-1 tabular-nums">
+          <div className="text-2xl font-semibold text-[#A855F7] mt-1 tabular-nums">
             {avgQuality !== null ? `${avgQuality}/100` : '—'}
           </div>
         </div>
@@ -1043,7 +1043,7 @@ export function OutcomeMetricsView({
         </div>
         <div className="p-4 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)]">
           <div className="text-[10px] uppercase text-[var(--ov-text-muted)]">Cost per Mission (Est.)</div>
-          <div className="text-2xl font-semibold text-[#38BDF8] mt-1 tabular-nums">
+          <div className="text-2xl font-semibold text-[#A855F7] mt-1 tabular-nums">
             ${metrics.avgMissionCostUsd.toFixed(4)}
           </div>
         </div>
@@ -1057,11 +1057,11 @@ export function OutcomeMetricsView({
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={scored.slice(0, 12).map((m) => ({ name: m.title.slice(0, 14), score: m.qualityScore }))}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.08)" />
-                <XAxis dataKey="name" tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                <YAxis domain={[0, 100]} tick={{ fill: '#8FA3BD', fontSize: 10 }} />
-                <Tooltip contentStyle={{ background: '#070C16', border: '1px solid rgba(56,189,248,0.2)', fontSize: 11 }} />
-                <Bar dataKey="score" fill="#38BDF8" radius={[3, 3, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.08)" />
+                <XAxis dataKey="name" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                <YAxis domain={[0, 100]} tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                <Tooltip contentStyle={{ background: '#0B0814', border: '1px solid rgba(124,58,237,0.2)', fontSize: 11 }} />
+                <Bar dataKey="score" fill="#A855F7" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -1102,7 +1102,7 @@ export function IntegrationsView({
               <div className="text-sm font-medium text-[var(--ov-text)]">{item.name}</div>
               <div className="text-xs text-[var(--ov-text-muted)] mt-0.5">{item.detail}</div>
             </div>
-            <span className={`font-mono-tech text-[10px] uppercase ${item.ok ? 'text-[#34D399]' : 'text-[#FACC15]'}`}>
+            <span className={`font-mono-tech text-[10px] uppercase ${item.ok ? 'text-[#7DD99A]' : 'text-[#E8B464]'}`}>
               {item.ok ? 'Connected' : 'Setup Needed'}
             </span>
           </div>
@@ -1152,7 +1152,7 @@ export function ModelProvidersView({ health }: { health: ServerHealthResponse | 
           <div key={p.name} className="p-4 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-semibold text-[var(--ov-text)]">{p.name}</div>
-              <span className={`font-mono-tech text-[10px] uppercase inline-flex items-center gap-1 ${p.configured ? 'text-[#34D399]' : 'text-[var(--ov-text-subtle)]'}`}>
+              <span className={`font-mono-tech text-[10px] uppercase inline-flex items-center gap-1 ${p.configured ? 'text-[#7DD99A]' : 'text-[var(--ov-text-subtle)]'}`}>
                 {p.configured ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
                 {p.configured ? 'Connected' : 'Not Configured'}
               </span>
@@ -1218,17 +1218,17 @@ export function ApiConfigurationView({
       </div>
 
       <div className="p-3.5 rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] font-mono-tech text-[11px] flex flex-wrap gap-4">
-        <span className="text-[var(--ov-text-muted)]">Status: <strong className="text-[#34D399]">{health?.status || 'checking'}</strong></span>
+        <span className="text-[var(--ov-text-muted)]">Status: <strong className="text-[#7DD99A]">{health?.status || 'checking'}</strong></span>
         <span className="text-[var(--ov-text-muted)]">Runtime: <strong className="text-[var(--ov-text)]">{health?.runtime || '—'}</strong></span>
         <span className="text-[var(--ov-text-muted)]">Model: <strong className="text-[var(--ov-accent)]">{health?.defaultModel || '—'}</strong></span>
         {serverMetrics && (
           <>
             <span className="text-[var(--ov-text-muted)]">Requests: <strong className="text-[var(--ov-text)]">{serverMetrics.totalRequests}</strong></span>
-            <span className="text-[var(--ov-text-muted)]">Error Rate: <strong className={serverMetrics.errorRatePct > 5 ? 'text-[#FB7185]' : 'text-[#34D399]'}>{serverMetrics.errorRatePct}%</strong></span>
+            <span className="text-[var(--ov-text-muted)]">Error Rate: <strong className={serverMetrics.errorRatePct > 5 ? 'text-[#E67D84]' : 'text-[#7DD99A]'}>{serverMetrics.errorRatePct}%</strong></span>
             <span className="text-[var(--ov-text-muted)]">p95 Latency: <strong className="text-[var(--ov-accent)]">{serverMetrics.p95LatencyMs}ms</strong></span>
             <span className="text-[var(--ov-text-muted)]">RSS Memory: <strong className="text-[var(--ov-text)]">{serverMetrics.memoryRssMb} MB</strong></span>
             <span className="text-[var(--ov-text-muted)]">Active SSE: <strong className="text-[var(--ov-accent)]">{serverMetrics.activeSseStreams}</strong></span>
-            <span className="text-[var(--ov-text-muted)]">Search Grounding: <strong className={serverMetrics.searchCoolingDown ? 'text-[#FACC15]' : 'text-[#34D399]'}>{serverMetrics.searchCoolingDown ? 'Cooldown' : 'Ready'}</strong></span>
+            <span className="text-[var(--ov-text-muted)]">Search Grounding: <strong className={serverMetrics.searchCoolingDown ? 'text-[#E8B464]' : 'text-[#7DD99A]'}>{serverMetrics.searchCoolingDown ? 'Cooldown' : 'Ready'}</strong></span>
           </>
         )}
       </div>
@@ -1236,7 +1236,7 @@ export function ApiConfigurationView({
       <div className="rounded-xl bg-[var(--ov-surface)] border border-[var(--ov-border)] divide-y divide-[var(--ov-border)]">
         {endpoints.map((ep) => (
           <div key={ep.path} className="p-3.5 flex flex-wrap items-center gap-3">
-            <span className="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-[#22D3EE]/12 text-[#22D3EE] w-14 text-center">
+            <span className="font-mono-tech text-[10px] font-semibold px-2 py-0.5 rounded bg-[#A855F7]/12 text-[#A855F7] w-14 text-center">
               {ep.method}
             </span>
             <span className="font-mono-tech text-xs text-[var(--ov-text)]">{ep.path}</span>

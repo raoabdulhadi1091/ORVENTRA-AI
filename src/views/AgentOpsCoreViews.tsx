@@ -175,11 +175,11 @@ export function AgentCommunicationView({
                   >
                     <td className="py-2.5 px-3 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5">
-                        <span style={{ color: fromD?.accentHex || '#22D3EE' }}>
+                        <span style={{ color: fromD?.accentHex || '#A855F7' }}>
                           {fromD?.shortName || row.from}
                         </span>
                         <ArrowRight className="w-3 h-3 text-[var(--ov-text-subtle)]" />
-                        <span style={{ color: toD?.accentHex || '#38BDF8' }}>
+                        <span style={{ color: toD?.accentHex || '#A855F7' }}>
                           {toD?.shortName || row.to}
                         </span>
                       </span>
@@ -203,11 +203,11 @@ export function AgentCommunicationView({
                       <span
                         className={
                           row.status === 'completed'
-                            ? 'text-[#34D399]'
+                            ? 'text-[#7DD99A]'
                             : row.status === 'failed'
-                              ? 'text-[#FB7185]'
+                              ? 'text-[#E67D84]'
                               : row.status === 'running'
-                                ? 'text-[#22D3EE]'
+                                ? 'text-[#A855F7]'
                                 : 'text-[var(--ov-text-muted)]'
                         }
                       >
@@ -382,7 +382,7 @@ export function SessionReplayView({
               type="checkbox"
               checked={errorsOnly}
               onChange={(e) => setErrorsOnly(e.target.checked)}
-              className="accent-[#FB7185]"
+              className="accent-[#E67D84]"
             />
             Errors/Warnings Only
           </label>
@@ -434,7 +434,7 @@ export function SessionReplayView({
             type="button"
             onClick={() => setPlaying((p) => !p)}
             disabled={timeline.length === 0}
-            className="h-8 px-3 rounded bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3 rounded bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             {playing ? 'Pause' : 'Play'}
@@ -466,7 +466,7 @@ export function SessionReplayView({
           max={Math.max(0, timeline.length - 1)}
           value={stepIdx}
           onChange={(e) => setStepIdx(Number(e.target.value))}
-          className="flex-1 min-w-[140px] accent-[#22D3EE]"
+          className="flex-1 min-w-[140px] accent-[#A855F7]"
         />
 
         <span className="font-mono-tech text-[11px] text-[var(--ov-accent)] tabular-nums">
@@ -493,7 +493,7 @@ export function SessionReplayView({
               onClick={() => setStepIdx(idx)}
               className={`w-full text-left p-2 rounded border transition-colors cursor-pointer ${
                 idx === stepIdx
-                  ? 'bg-[#22D3EE]/12 border-[#22D3EE]/50 text-[var(--ov-text)]'
+                  ? 'bg-[#A855F7]/12 border-[#A855F7]/50 text-[var(--ov-text)]'
                   : idx < stepIdx
                     ? 'bg-[var(--ov-bg-secondary)] border-[var(--ov-border)] text-[var(--ov-text-muted)]'
                     : 'border-transparent text-[var(--ov-text-subtle)] hover:bg-[var(--ov-bg-secondary)]'

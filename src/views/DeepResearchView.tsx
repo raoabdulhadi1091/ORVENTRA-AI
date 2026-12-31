@@ -215,7 +215,7 @@ export function DeepResearchView({
               type="checkbox"
               checked={useSearch}
               onChange={(e) => setUseSearch(e.target.checked)}
-              className="accent-[#38BDF8]"
+              className="accent-[#A855F7]"
             />
             Live Web Search
           </label>
@@ -224,7 +224,7 @@ export function DeepResearchView({
             type="button"
             disabled={loading || !query.trim()}
             onClick={() => void runResearch()}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-55 ml-auto"
+            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-55 ml-auto"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
             {loading ? 'Researching...' : 'Run Research'}

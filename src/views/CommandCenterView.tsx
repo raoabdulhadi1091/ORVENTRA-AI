@@ -860,7 +860,7 @@ export function CommandCenterView({
                               }
                               className={`px-2.5 py-1 rounded-lg text-[11px] border cursor-pointer transition-colors ${
                                 picked
-                                  ? 'bg-[#38BDF8]/14 border-[#38BDF8]/45 text-[var(--ov-accent)]'
+                                  ? 'bg-[#A855F7]/14 border-[#A855F7]/45 text-[var(--ov-accent)]'
                                   : 'bg-[var(--ov-bg-secondary)] border-[var(--ov-border)] text-[var(--ov-text-muted)] hover:text-[var(--ov-text)]'
                               }`}
                             >
@@ -1002,20 +1002,20 @@ export function CommandCenterView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 relative overflow-hidden bg-[#020408] border-t lg:border-t-0 lg:border-l border-[var(--ov-border)] flex flex-col items-center justify-center p-5 min-h-[260px]">
+          <div className="lg:col-span-4 relative overflow-hidden bg-[#010104] border-t lg:border-t-0 lg:border-l border-[var(--ov-border)] flex flex-col items-center justify-center p-5 min-h-[260px]">
             <div aria-hidden="true" className="ov-scanline" />
             <div
               aria-hidden="true"
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 45%, rgba(34,230,255,0.14) 0%, rgba(124,107,255,0.06) 44%, transparent 72%)',
+                  'radial-gradient(circle at 50% 45%, rgba(124,58,237,0.07) 0%, rgba(168,85,247,0.03) 44%, transparent 72%)',
               }}
             />
-            <div className="relative z-10 w-full flex items-center justify-between text-[10px] font-mono-tech tracking-[0.18em] text-[#8CA2C4] mb-1">
+            <div className="relative z-10 w-full flex items-center justify-between text-[10px] font-mono-tech tracking-[0.18em] text-[#9E90A8] mb-1">
               <span>CORE // LIVE</span>
-              <span className="inline-flex items-center gap-1.5 text-[#22E6FF]">
-                <span className={`w-1.5 h-1.5 rounded-full ${isExecuting ? 'bg-[#22E6FF] animate-pulse' : 'bg-[#2EE5A8]'}`} />
+              <span className="inline-flex items-center gap-1.5 text-[#A855F7]">
+                <span className={`w-1.5 h-1.5 rounded-full ${isExecuting ? 'bg-[#A855F7] animate-pulse' : 'bg-[#7DD99A]'}`} />
                 {isExecuting ? 'ACTIVE' : 'STANDBY'}
               </span>
             </div>
@@ -1023,10 +1023,10 @@ export function CommandCenterView({
               <IntelligenceCore3D active={isExecuting} size="sm" />
             </div>
             <div className="relative z-10 mt-2 text-center">
-              <div className="text-xs font-mono-tech text-[#22E6FF] uppercase tracking-wider">
+              <div className="text-xs font-mono-tech text-[#A855F7] uppercase tracking-wider">
                 {status === 'idle' ? 'Ready for Directive' : status.replace('_', ' ')}
               </div>
-              <div className="text-[11px] text-[#94A3B8] mt-1 tabular-nums">
+              <div className="text-[11px] text-[#9E90A8] mt-1 tabular-nums">
                 {tasks.length > 0
                   ? `${tasks.filter((t) => t.status === 'completed').length}/${tasks.length} stages complete`
                   : `${DEPARTMENTS.filter((d) => agentConfigs[d.id]?.enabled !== false).length} departments available`}
@@ -1131,7 +1131,7 @@ export function CommandCenterView({
                 className="relative h-full ov-shimmer-bar"
                 style={{
                   background:
-                    'linear-gradient(90deg, #22E6FF 0%, #3B82F6 50%, #7C6BFF 100%)',
+                    'linear-gradient(90deg, #A855F7 0%, #C4B5FD 50%, #7C3AED 100%)',
                 }}
               />
             </div>

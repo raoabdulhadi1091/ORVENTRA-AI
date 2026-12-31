@@ -1,25 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-interface ParticleNode {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  depth: number; // 0.35 (far) -> 1.0 (near)
-  r: number;
-  pulsePhase: number;
-  pulseSpeed: number;
-  hueIndex: number; // 0 cyan, 1 blue, 2 violet
-}
-
-interface SignalPulse {
-  fromIdx: number;
-  toIdx: number;
-  progress: number;
-  speed: number;
-  color: string;
-}
-
+/**
+ * Deep-space violet cosmic atmosphere with faint architectural lines,
+ * subtle starlight grid texture, and pointer-responsive depth drift.
+ * Zero cyan/teal, lightweight GPU transforms, respects reduced motion.
+ */
 export function NeuralBackground({
   enabled = true,
   isDark = true,
@@ -33,317 +18,342 @@ export function NeuralBackground({
   showGrid?: boolean;
   showBeams?: boolean;
 }) {
+  const layerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  // Pointer-responsive subtle parallax for architectural lines
   useEffect(() => {
     if (!enabled) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    const el = layerRef.current;
+    if (!el) return;
+
+    let raf = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let active = true;
+
+    const tick = () => {
+      if (!active) return;
+      currentX += (targetX - currentX) * 0.04;
+      currentY += (targetY - currentY) * 0.04;
+      el.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      targetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * -16;
+      targetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * -12;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      active = false;
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+    };
+  }, [enabled]);
+
+  // Lightweight blurred floating violet/lavender starlight particles
+  useEffect(() => {
+    if (!enabled || !isDark) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isMobile = window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    const setSize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const resize = () => {
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    setSize();
+    resize();
 
-    const densityBase = intensity === 'full' ? 25000 : 42000;
-    const maxCount = isMobile ? 28 : intensity === 'full' ? 58 : 34;
-    const nodeCount = Math.min(maxCount, Math.max(18, Math.floor((width * height) / densityBase)));
+    const isMobile = window.innerWidth < 768;
+    const count = intensity === 'full' ? (isMobile ? 22 : 52) : isMobile ? 12 : 26;
+    const palette = [
+      'rgba(245, 199, 107,',
+      'rgba(221, 214, 254,',
+      'rgba(230, 200, 138,',
+      'rgba(192, 132, 252,',
+      'rgba(168, 85, 247,',
+      'rgba(139, 92, 246,',
+    ];
 
-    const paletteDark = ['34, 211, 238', '59, 130, 246', '139, 92, 246'];
-    const paletteLight = ['8, 145, 178', '37, 99, 235', '124, 58, 237'];
-    const palette = isDark ? paletteDark : paletteLight;
+    const particles = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.4 + Math.random() * 2.4,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: -0.28 - Math.random() * 0.52,
+      baseAlpha: 0.24 + Math.random() * 0.34,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.022,
+      color: palette[i % palette.length],
+    }));
 
-    const nodes: ParticleNode[] = Array.from({ length: nodeCount }, (_, idx) => {
-      const depth = 0.35 + (idx % 3) * 0.32 + Math.random() * 0.1;
-      const speed = (0.12 + Math.random() * 0.22) * depth;
-      const angle = Math.random() * Math.PI * 2;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        depth,
-        r: (0.9 + Math.random() * 1.35) * (0.65 + depth * 0.55),
-        pulsePhase: Math.random() * Math.PI * 2,
-        pulseSpeed: 0.015 + Math.random() * 0.025,
-        hueIndex: idx % 3,
-      };
-    });
-
-    const signals: SignalPulse[] = [];
-    let spawnTimer = 0;
-
-    let mouseX = -9999;
-    let mouseY = -9999;
-    let scrollOffset = window.scrollY;
-    let animId = 0;
-    let paused = false;
-
-    const onResize = () => setSize();
-    const onPointer = (e: PointerEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-    const onScroll = () => {
-      scrollOffset = window.scrollY;
-    };
-    const onVisibility = () => {
-      paused = document.hidden;
-    };
-
-    window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('visibilitychange', onVisibility);
-
-    const alphaMult = intensity === 'full' ? 1 : 0.48;
-    const linkDist = isMobile ? 125 : 162;
-
-    let orbitalAngle = 0;
+    let raf = 0;
+    let running = !document.hidden;
 
     const draw = () => {
-      animId = requestAnimationFrame(draw);
-      if (paused) return;
+      if (!running) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
 
-      ctx.clearRect(0, 0, width, height);
-      orbitalAngle += 0.0014;
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.speed;
 
-      // Subtle atmospheric orbital arcs shifting gently with scroll depth
-      if (intensity === 'full') {
-        const cx = width * 0.5 + (mouseX > -9000 ? (mouseX - width * 0.5) * 0.015 : 0);
-        const cy = height * 0.44 - ((scrollOffset * 0.04) % (height * 0.35));
-        const maxR = Math.min(width, height) * 0.56;
-        ctx.save();
-        ctx.translate(cx, cy);
-
-        ctx.rotate(orbitalAngle);
-        ctx.beginPath();
-        ctx.arc(0, 0, maxR, -0.35, 1.35);
-        ctx.strokeStyle = isDark ? 'rgba(34, 230, 255, 0.09)' : 'rgba(37, 99, 235, 0.06)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, maxR, Math.PI - 0.5, Math.PI + 1.05);
-        ctx.strokeStyle = isDark ? 'rgba(124, 107, 255, 0.085)' : 'rgba(124, 58, 237, 0.055)';
-        ctx.stroke();
-
-        ctx.rotate(-orbitalAngle * 2.1);
-        ctx.beginPath();
-        ctx.arc(0, 0, maxR * 0.72, 0.4, 2.1);
-        ctx.setLineDash([4, 10]);
-        ctx.strokeStyle = isDark ? 'rgba(59, 130, 246, 0.08)' : 'rgba(37, 99, 235, 0.045)';
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.restore();
-      }
-
-      // Update nodes & draw organic network
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        n.pulsePhase += n.pulseSpeed;
-
-        if (n.x < -20) n.x = width + 20;
-        if (n.x > width + 20) n.x = -20;
-        if (n.y < -20) n.y = height + 20;
-        if (n.y > height + 20) n.y = -20;
-
-        // Parallax Y offset based on depth plane
-        const drawY = ((n.y - scrollOffset * 0.08 * n.depth) % (height + 40) + (height + 40)) % (height + 40) - 20;
-        const rgb = palette[n.hueIndex];
-        const pulse = 0.55 + Math.sin(n.pulsePhase) * 0.45;
-
-        // Interconnect nearby nodes on compatible depths
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          if (Math.abs(n.depth - m.depth) > 0.5) continue;
-          const mDrawY =
-            ((m.y - scrollOffset * 0.08 * m.depth) % (height + 40) + (height + 40)) % (height + 40) - 20;
-          const dx = n.x - m.x;
-          const dy = drawY - mDrawY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < linkDist) {
-            const strength = 1 - dist / linkDist;
-            const alpha = strength * (isDark ? 0.16 : 0.08) * alphaMult;
-            ctx.beginPath();
-            ctx.moveTo(n.x, drawY);
-            ctx.lineTo(m.x, mDrawY);
-            ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.55 + strength * 0.5;
-            ctx.stroke();
-
-            // Periodically spawn travelling neural signal packets
-            spawnTimer++;
-            if (signals.length < (isMobile ? 4 : 11) && spawnTimer > 42 && Math.random() < 0.03) {
-              spawnTimer = 0;
-              signals.push({
-                fromIdx: i,
-                toIdx: j,
-                progress: 0,
-                speed: 0.012 + Math.random() * 0.016,
-                color: palette[(i + j) % 3],
-              });
-            }
-          }
+        if (p.y < -10) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
         }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
 
-        // Pointer reactive filament
-        if (!isMobile) {
-          const mdx = n.x - mouseX;
-          const mdy = drawY - mouseY;
-          const mdist = Math.hypot(mdx, mdy);
-          if (mdist < 200) {
-            const strength = 1 - mdist / 200;
-            const alpha = strength * (isDark ? 0.34 : 0.14) * alphaMult;
-            ctx.beginPath();
-            ctx.moveTo(n.x, drawY);
-            ctx.lineTo(mouseX, mouseY);
-            ctx.strokeStyle = `rgba(${isDark ? '34, 211, 238' : '37, 99, 235'}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.8 + strength * 0.6;
-            ctx.stroke();
-          }
-        }
-
-        // Periodic glowing halo around illuminated nodes
-        if (pulse > 0.72) {
-          const haloR = n.r * (2.6 + pulse * 1.4);
-          const grad = ctx.createRadialGradient(n.x, drawY, 0, n.x, drawY, haloR);
-          grad.addColorStop(0, `rgba(${rgb}, ${(isDark ? 0.32 : 0.16) * alphaMult * pulse})`);
-          grad.addColorStop(1, `rgba(${rgb}, 0)`);
-          ctx.beginPath();
-          ctx.arc(n.x, drawY, haloR, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
-
-        // Crisp core particle dot
+        const alpha = p.baseAlpha * (0.55 + 0.45 * Math.sin(p.phase));
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+        grad.addColorStop(0, `${p.color} ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, `${p.color} 0)`);
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(n.x, drawY, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${((isDark ? 0.42 : 0.24) + pulse * 0.32) * alphaMult})`;
+        ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
         ctx.fill();
       }
+      raf = requestAnimationFrame(draw);
+    };
 
-      // Draw moving neural communication pulses along active links
-      for (let s = signals.length - 1; s >= 0; s--) {
-        const sig = signals[s];
-        sig.progress += sig.speed;
-        if (sig.progress >= 1) {
-          signals.splice(s, 1);
-          continue;
-        }
-        const a = nodes[sig.fromIdx];
-        const b = nodes[sig.toIdx];
-        if (!a || !b) {
-          signals.splice(s, 1);
-          continue;
-        }
-        const aY = ((a.y - scrollOffset * 0.08 * a.depth) % (height + 40) + (height + 40)) % (height + 40) - 20;
-        const bY = ((b.y - scrollOffset * 0.08 * b.depth) % (height + 40) + (height + 40)) % (height + 40) - 20;
-        const px = a.x + (b.x - a.x) * sig.progress;
-        const py = aY + (bY - aY) * sig.progress;
-        const fade = Math.sin(sig.progress * Math.PI);
-
-        const g = ctx.createRadialGradient(px, py, 0, px, py, 8);
-        g.addColorStop(0, `rgba(${sig.color}, ${(0.95 * fade * alphaMult).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${sig.color}, 0)`);
-        ctx.beginPath();
-        ctx.arc(px, py, 8, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(241, 245, 249, ${(0.95 * fade * alphaMult).toFixed(3)})`;
-        ctx.fill();
+    const onVisibility = () => {
+      running = !document.hidden;
+      if (running) {
+        if (!raf) raf = requestAnimationFrame(draw);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
     };
 
-    animId = requestAnimationFrame(draw);
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    if (running) raf = requestAnimationFrame(draw);
+
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('scroll', onScroll);
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [enabled, isDark, intensity]);
 
   if (!enabled) return null;
 
+  const isFull = intensity === 'full';
+  const strokeMain = isDark ? 'rgba(255, 255, 255, 0.042)' : 'rgba(79, 27, 226, 0.05)';
+  const strokeViolet = isDark ? 'rgba(168, 85, 247, 0.25)' : 'rgba(124, 58, 237, 0.08)';
+  const strokeSoft = isDark ? 'rgba(230, 200, 138, 0.17)' : 'rgba(79, 27, 226, 0.05)';
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-      {/* Deep animated atmospheric luminous layers */}
+      {/* Deep near-black obsidian drifting atmospheric orbs — softened purple haze so field stays ultra-dark */}
       <div
-        className={`ov-drift absolute -top-48 left-[8%] w-[640px] h-[640px] rounded-full blur-[130px] ${
-          isDark
-            ? intensity === 'full'
-              ? 'bg-[#2563EB]/16'
-              : 'bg-[#2563EB]/8'
-            : 'bg-[#3B82F6]/8'
+        className={`ov-drift ov-orb-pulse absolute -top-44 left-1/2 -translate-x-1/2 w-[960px] h-[640px] rounded-full blur-[140px] ${
+          isDark ? (isFull ? 'bg-[#240D6E]/20' : 'bg-[#240D6E]/12') : 'bg-[#7C3AED]/8'
         }`}
       />
       <div
-        className={`ov-drift-slow absolute top-[28%] -right-40 w-[580px] h-[580px] rounded-full blur-[140px] ${
-          isDark
-            ? intensity === 'full'
-              ? 'bg-[#7C3AED]/14'
-              : 'bg-[#7C3AED]/7'
-            : 'bg-[#8B5CF6]/7'
+        className={`ov-drift-slow absolute top-[18%] -right-40 w-[680px] h-[680px] rounded-full blur-[150px] ${
+          isDark ? (isFull ? 'bg-[#3B1388]/16' : 'bg-[#3B1388]/10') : 'bg-[#A855F7]/6'
         }`}
       />
       <div
-        className={`ov-drift absolute bottom-[4%] left-[18%] w-[520px] h-[520px] rounded-full blur-[130px] ${
-          isDark
-            ? intensity === 'full'
-              ? 'bg-[#06B6D4]/12'
-              : 'bg-[#06B6D4]/5'
-            : 'bg-[#0891B2]/6'
+        className={`ov-drift absolute top-[46%] -left-44 w-[660px] h-[640px] rounded-full blur-[150px] ${
+          isDark ? (isFull ? 'bg-[#431696]/14' : 'bg-[#431696]/9') : 'bg-[#4F1BE2]/5'
+        }`}
+      />
+      <div
+        className={`ov-drift-slow absolute -bottom-32 left-[22%] w-[700px] h-[560px] rounded-full blur-[155px] ${
+          isDark ? (isFull ? 'bg-[#1E0B66]/18' : 'bg-[#1E0B66]/10') : 'bg-[#7C3AED]/4'
         }`}
       />
 
-      {/* Soft sweeping ambient light beam */}
-      {showBeams && isDark && (
-        <div
-          className="ov-light-beam absolute top-[15%] -left-1/4 w-[65vw] h-[220px] blur-[80px]"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent, rgba(56,189,248,0.12), rgba(139,92,246,0.09), transparent)',
-          }}
-        />
-      )}
-
-      {/* Subtle spatial grid + perspective floor */}
-      {showGrid && (
+      {/* Softly blurred drifting aurora silk ribbons — clearly moving across near-black #010104 canvas */}
+      {isDark && (
         <>
-          <div className="absolute inset-0 ov-ops-grid opacity-30" />
-          {intensity === 'full' && (
-            <div className="hidden md:block absolute bottom-0 inset-x-0 h-[36vh] overflow-hidden opacity-35">
-              <div className="ov-perspective-grid w-full h-[200%]" />
-            </div>
-          )}
+          <div
+            className={`ov-silk-veil absolute top-[10%] -inset-x-[14%] h-[250px] rounded-full blur-[84px] ${
+              isFull ? 'opacity-82' : 'opacity-46'
+            }`}
+            style={{
+              background:
+                'linear-gradient(100deg, transparent 4%, rgba(67,22,196,0.40) 26%, rgba(168,85,247,0.34) 50%, rgba(245,199,107,0.22) 68%, rgba(196,181,253,0.20) 82%, transparent 96%)',
+            }}
+          />
+          <div
+            className={`ov-wave-drift-slow absolute top-[46%] -inset-x-[12%] h-[225px] rounded-full blur-[90px] ${
+              isFull ? 'opacity-76' : 'opacity-38'
+            }`}
+            style={{
+              background:
+                'linear-gradient(84deg, transparent 8%, rgba(91,33,182,0.36) 34%, rgba(245,199,107,0.18) 52%, rgba(168,85,247,0.30) 70%, transparent 92%)',
+            }}
+          />
+          <div
+            className={`ov-wave-drift absolute bottom-[8%] -inset-x-[10%] h-[215px] rounded-full blur-[92px] ${
+              isFull ? 'opacity-70' : 'opacity-34'
+            }`}
+            style={{
+              background:
+                'linear-gradient(94deg, transparent 10%, rgba(67,22,196,0.34) 38%, rgba(168,85,247,0.28) 62%, rgba(245,199,107,0.14) 78%, transparent 92%)',
+            }}
+          />
         </>
       )}
 
-      {/* Multi-depth intelligent particle & signal canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 opacity-90" />
+      {/* Deep-space starfield dot matrix */}
+      {isDark && <div className="absolute inset-0 ov-starfield ov-twinkle opacity-76 blur-[0.3px]" />}
+
+      {/* Softly blurred floating fine champagne-gold & violet starlight particles */}
+      {isDark && (
+        <canvas
+          ref={canvasRef}
+          className={`absolute inset-0 pointer-events-none ${isFull ? 'opacity-95' : 'opacity-60'} blur-[0.35px]`}
+        />
+      )}
+
+      {/* Pointer-responsive orbital rings + orbiting nodes & thin silk gold thread curves */}
+      <div ref={layerRef} className="absolute -inset-6 will-change-transform blur-[0.45px]">
+        <svg
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          className="w-full h-full opacity-92"
+        >
+          <defs>
+            <linearGradient id="ovGoldThreadA" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(245,199,107,0)" />
+              <stop offset="28%" stopColor="rgba(245,199,107,0.34)" />
+              <stop offset="56%" stopColor="rgba(168,85,247,0.32)" />
+              <stop offset="82%" stopColor="rgba(245,199,107,0.28)" />
+              <stop offset="100%" stopColor="rgba(245,199,107,0)" />
+            </linearGradient>
+            <linearGradient id="ovGoldThreadB" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(230,200,138,0)" />
+              <stop offset="38%" stopColor="rgba(245,199,107,0.30)" />
+              <stop offset="68%" stopColor="rgba(196,181,253,0.26)" />
+              <stop offset="100%" stopColor="rgba(230,200,138,0)" />
+            </linearGradient>
+          </defs>
+          <line x1="180" y1="0" x2="180" y2="900" stroke={strokeMain} strokeWidth="0.75" />
+          <line x1="1260" y1="0" x2="1260" y2="900" stroke={strokeMain} strokeWidth="0.75" />
+          {isFull && (
+            <>
+              <line x1="720" y1="0" x2="720" y2="900" stroke={strokeSoft} strokeWidth="0.6" strokeDasharray="3 14" />
+              <line x1="0" y1="220" x2="1440" y2="220" stroke={strokeMain} strokeWidth="0.6" />
+              <line x1="0" y1="680" x2="1440" y2="680" stroke={strokeMain} strokeWidth="0.6" />
+            </>
+          )}
+          {/* Subtle silk gold thread lines drifting gracefully */}
+          {isDark && (
+            <>
+              <path
+                d="M -60 285 C 280 185, 560 365, 920 245 S 1320 170, 1500 265"
+                fill="none"
+                stroke="url(#ovGoldThreadA)"
+                strokeWidth="1.25"
+                strokeDasharray="180 90 120 90"
+                className="ov-gold-thread"
+              />
+              <path
+                d="M -40 615 C 320 705, 640 535, 980 635 S 1300 715, 1500 595"
+                fill="none"
+                stroke="url(#ovGoldThreadB)"
+                strokeWidth="1.05"
+                strokeDasharray="140 110 100 130"
+                className="ov-gold-thread"
+              />
+            </>
+          )}
+          {/* Inner continuous orbital ring + glowing orbiting nodes */}
+          <g className="ov-arch-rotate" style={{ transformOrigin: '720px 380px' }}>
+            <circle
+              cx="720"
+              cy="380"
+              r="310"
+              fill="none"
+              stroke={strokeViolet}
+              strokeWidth="1"
+              strokeDasharray="180 280 140 240"
+            />
+            {isDark && isFull && (
+              <>
+                <circle cx="1030" cy="380" r="10" fill="rgba(245,199,107,0.24)" />
+                <circle cx="1030" cy="380" r="3.2" fill="rgba(245,199,107,0.78)" />
+                <circle cx="410" cy="380" r="9" fill="rgba(168,85,247,0.26)" />
+                <circle cx="410" cy="380" r="2.8" fill="rgba(196,181,253,0.82)" />
+              </>
+            )}
+          </g>
+          {/* Outer counter-rotating orbital ring + satellite nodes */}
+          <g className="ov-arch-rotate-rev" style={{ transformOrigin: '720px 380px' }}>
+            <circle
+              cx="720"
+              cy="380"
+              r="465"
+              fill="none"
+              stroke={strokeSoft}
+              strokeWidth="0.9"
+              strokeDasharray="120 260 200 320"
+            />
+            {isDark && isFull && (
+              <>
+                <circle cx="720" cy="-85" r="11" fill="rgba(168,85,247,0.24)" />
+                <circle cx="720" cy="-85" r="3.4" fill="rgba(216,180,254,0.82)" />
+                <circle cx="1185" cy="380" r="9" fill="rgba(245,199,107,0.22)" />
+                <circle cx="1185" cy="380" r="2.6" fill="rgba(245,199,107,0.74)" />
+              </>
+            )}
+          </g>
+        </svg>
+
+        {showBeams && isDark && (
+          <div
+            className="ov-arch-sweep absolute inset-x-0 h-px opacity-52 blur-[0.5px]"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 5%, rgba(79,27,226,0.24) 38%, rgba(168,85,247,0.28) 50%, rgba(255,255,255,0.16) 64%, transparent 95%)',
+            }}
+          />
+        )}
+      </div>
+
+      {/* Subtle breathing architectural grid overlay */}
+      {showGrid && <div className="absolute inset-0 ov-ops-grid ov-grid-pulse" />}
+
+      {/* Deep near-black obsidian #010104 edge vignette keeping drifting aurora visible while deepening field */}
+      {isDark && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 84% 76% at 50% 42%, rgba(1,1,4,0.08) 0%, rgba(1,1,4,0.38) 62%, rgba(1,1,4,0.88) 100%)',
+          }}
+        />
+      )}
     </div>
   );
 }

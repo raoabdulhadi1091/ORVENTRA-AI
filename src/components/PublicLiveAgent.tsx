@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { OrventraHumanoid3D, type RobotLifecycleState } from './OrventraHumanoid3D';
 import { OrventraLogo } from './OrventraLogo';
-import { ViewportMount } from './ViewportMount';
+import { CountUpMetric } from './MotionSystem';
 
 interface ChatMessage {
   id: string;
@@ -25,13 +25,13 @@ const SUGGESTED_QUESTIONS = [
 ];
 
 const STATE_LABELS: Record<RobotLifecycleState, { label: string; color: string; desc: string }> = {
-  idle: { label: 'READY', color: '#22E6FF', desc: 'Online · tracking cursor' },
-  listening: { label: 'LISTENING', color: '#38BDF8', desc: 'Receiving your question' },
-  thinking: { label: 'THINKING', color: '#A78BFA', desc: 'Reasoning through capabilities' },
-  responding: { label: 'RESPONDING', color: '#22E6FF', desc: 'Streaming live response' },
-  executing: { label: 'EXECUTING', color: '#2EE5A8', desc: 'Coordinating agent stream' },
-  success: { label: 'COMPLETE', color: '#2EE5A8', desc: 'Response delivered' },
-  error: { label: 'OFFLINE', color: '#FB7185', desc: 'Connection error — retry' },
+  idle: { label: 'READY', color: '#F0EBEB', desc: 'Online · awaiting prompt' },
+  listening: { label: 'LISTENING', color: '#A855F7', desc: 'Receiving your question' },
+  thinking: { label: 'THINKING', color: '#D4A87E', desc: 'Reasoning through capabilities' },
+  responding: { label: 'RESPONDING', color: '#F0EBEB', desc: 'Streaming live response' },
+  executing: { label: 'EXECUTING', color: '#7DD99A', desc: 'Coordinating agent stream' },
+  success: { label: 'COMPLETE', color: '#7DD99A', desc: 'Response delivered' },
+  error: { label: 'OFFLINE', color: '#E67D84', desc: 'Connection error — retry' },
 };
 
 /**
@@ -210,44 +210,44 @@ export function PublicLiveAgent({
 
   return (
     <div
-      className="relative w-full max-w-[1120px] mx-auto rounded-[32px] ov-hud-frame ov-border-beam border border-[rgba(186,214,255,0.18)] overflow-hidden shadow-[0_38px_120px_-34px_rgba(34,230,255,0.24)]"
+      className="relative w-full max-w-[1120px] mx-auto rounded-2xl border border-white/[0.095] overflow-hidden shadow-[0_38px_100px_-34px_rgba(0,0,0,0.98)]"
       style={{
         background:
-          'linear-gradient(145deg, rgba(7,12,24,0.96) 0%, rgba(3,6,14,0.98) 55%, rgba(9,14,28,0.95) 100%)',
+          'linear-gradient(155deg, rgba(4,3,10,0.98) 0%, rgba(1,1,4,0.99) 55%, rgba(3,2,8,0.98) 100%)',
       }}
     >
       {/* Top Status Bar */}
-      <div className="relative z-10 px-5 sm:px-7 py-4 border-b border-[rgba(186,214,255,0.12)] flex flex-wrap items-center justify-between gap-3 bg-[rgba(4,8,16,0.72)]">
+      <div className="relative z-10 px-5 sm:px-7 py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#010104]/95">
         <div className="flex items-center gap-3 min-w-0">
           <OrventraLogo size={30} showWordmark={false} variant="icon" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-display text-sm sm:text-base font-semibold text-[#F2F7FF] truncate">
+              <span className="font-display text-sm sm:text-base font-semibold text-[#F0EBEB] truncate">
                 ORVENTRA Live Agent
               </span>
               <span
                 className="w-2 h-2 rounded-full shrink-0"
-                style={{ backgroundColor: stateMeta.color, boxShadow: `0 0 10px ${stateMeta.color}` }}
+                style={{ backgroundColor: stateMeta.color, boxShadow: `0 0 8px ${stateMeta.color}` }}
                 aria-hidden="true"
               />
             </div>
-            <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[#8EA3BF]">
+            <p className="font-mono-tech text-[10px] tracking-[0.14em] text-[#9E90A8]">
               <span style={{ color: stateMeta.color }}>{stateMeta.label}</span>
-              <span className="mx-1.5 text-[#4B5E7B]">·</span>
+              <span className="mx-1.5 text-[#6F627A]">·</span>
               {stateMeta.desc}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#8EA3BF]">
-            <Lock className="w-3.5 h-3.5 text-[#22E6FF]" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#9E90A8]">
+            <Lock className="w-3.5 h-3.5 text-[#A855F7]" />
             Public mode · isolated from private workspaces
           </span>
           <button
             type="button"
             onClick={onOpenConsole}
-            className="h-9 px-4 rounded-full bg-white text-[#050811] hover:bg-[#EAF8FF] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+            className="h-9 px-4 rounded-full ov-accent-btn text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <span>Open Console</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -255,38 +255,28 @@ export function PublicLiveAgent({
         </div>
       </div>
 
-      {/* Large Square/Stage Split: 3D Robot Stage + Live Streaming Console */}
-      <div className="relative z-10 grid lg:grid-cols-12 min-h-[540px] lg:min-h-[600px]">
-        {/* Left: Full 3D Humanoid Robot Stage */}
-        <div className="lg:col-span-5 relative flex flex-col justify-between p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[rgba(186,214,255,0.10)] overflow-hidden">
+      {/* Large Square/Stage Split: Bespoke Obsidian Royal Full-Body Robot Stage + Live Streaming Console */}
+      <div className="relative z-10 grid lg:grid-cols-12 min-h-[560px] lg:min-h-[640px]">
+        {/* Left: Obsidian Royal 3D Robot Mascot Stage */}
+        <div className="lg:col-span-5 relative flex flex-col justify-between p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#010104] overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 68% 60% at 50% 45%, rgba(34,230,255,0.16) 0%, rgba(124,107,255,0.1) 46%, transparent 76%)',
+                'radial-gradient(ellipse 68% 60% at 50% 45%, rgba(79,27,226,0.08) 0%, rgba(67,22,196,0.06) 46%, transparent 76%)',
             }}
           />
 
-          <div className="relative z-10 flex-1 flex items-center justify-center min-h-[280px] sm:min-h-[340px]">
-            <ViewportMount
-              className="h-[360px] sm:h-[420px] lg:h-[460px] flex items-center justify-center"
-              rootMargin="320px 0px"
-              fallback={
-                <div className="w-full h-full flex items-center justify-center" aria-hidden="true">
-                  <div className="w-40 h-40 rounded-full border border-[rgba(34,230,255,0.2)] bg-[radial-gradient(circle,rgba(34,230,255,0.12)_0%,transparent_70%)] animate-pulse" />
-                </div>
-              }
-            >
-              <OrventraHumanoid3D
-                variant="showcase"
-                state={agentState}
-                activationSignal={activationSignal}
-              />
-            </ViewportMount>
+          <div className="relative z-10 flex-1 flex items-center justify-center min-h-[380px] sm:min-h-[440px] lg:min-h-[480px]">
+            <OrventraHumanoid3D
+              variant="showcase"
+              state={agentState}
+              activationSignal={activationSignal}
+            />
           </div>
 
-          <div className="relative z-10 pt-3 border-t border-[rgba(186,214,255,0.10)] grid grid-cols-3 gap-2 text-center">
+          <div className="relative z-10 pt-3 border-t border-[rgba(255,255,255,0.09)] grid grid-cols-3 gap-2 text-center">
             {[
               { label: 'Agents', value: '15' },
               { label: 'Streaming', value: 'Live SSE' },
@@ -294,13 +284,13 @@ export function PublicLiveAgent({
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(186,214,255,0.09)] py-2 px-2"
+                className="rounded-lg bg-[#030208] border border-white/[0.08] py-2 px-2"
               >
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7D90AB]">
+                <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#6F627A]">
                   {item.label}
                 </div>
-                <div className="font-display text-xs sm:text-sm font-semibold text-[#F2F7FF] mt-0.5 tabular-nums">
-                  {item.value}
+                <div className="font-display text-xs sm:text-sm font-semibold text-[#F4F1F8] mt-0.5 tabular-nums">
+                  {item.label === 'Agents' ? <CountUpMetric value={15} /> : item.value}
                 </div>
               </div>
             ))}
@@ -308,7 +298,7 @@ export function PublicLiveAgent({
         </div>
 
         {/* Right: Full Live Conversation Panel */}
-        <div className="lg:col-span-7 flex flex-col min-h-[420px] lg:min-h-0">
+        <div className="lg:col-span-7 flex flex-col min-h-[420px] lg:min-h-0 bg-[#020107]/94">
           {/* Messages Scroll Area */}
           <div
             ref={chatScrollRef}
@@ -320,17 +310,17 @@ export function PublicLiveAgent({
                 className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[86%] rounded-2xl px-4 py-3 text-xs sm:text-[13.5px] leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[86%] rounded-xl px-4 py-3 text-xs sm:text-[13.5px] leading-relaxed whitespace-pre-wrap ${
                     m.role === 'user'
-                      ? 'bg-gradient-to-br from-[#06B6D4]/26 to-[#3B82F6]/26 border border-[#22E6FF]/40 text-[#F2F7FF]'
+                      ? 'bg-[#A855F7]/14 border border-[#A855F7]/30 text-[#F4F1F8]'
                       : m.error
-                        ? 'bg-[#FB7185]/12 border border-[#FB7185]/35 text-[#FECDD3]'
-                        : 'bg-[#0C1424]/94 border border-[rgba(186,214,255,0.13)] text-[#E2E8F0]'
+                        ? 'bg-[#E67D84]/12 border border-[#E67D84]/30 text-[#F0C8CA]'
+                        : 'bg-[#04030A] border border-white/[0.085] text-[#F4F1F8]/92'
                   }`}
                 >
                   {m.content || (
-                    <span className="inline-flex items-center gap-1.5 text-[#93A4BD]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#22E6FF] animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 text-[#9E90A8]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#A855F7] animate-pulse" />
                       Thinking...
                     </span>
                   )}
@@ -347,7 +337,7 @@ export function PublicLiveAgent({
                 type="button"
                 disabled={busy}
                 onClick={() => void sendMessage(q)}
-                className="text-xs px-3 py-1.5 rounded-full bg-[rgba(255,255,255,0.035)] border border-[rgba(186,214,255,0.15)] text-[#CBD5E1] hover:text-white hover:border-[#22E6FF]/50 hover:bg-[rgba(34,230,255,0.08)] transition-all cursor-pointer disabled:opacity-50"
+                className="text-xs px-3 py-1.5 rounded-lg bg-[#04030A]/94 border border-white/[0.09] text-[#F4F1F8] hover:text-[#F4F1F8] hover:border-[#A855F7]/45 hover:bg-[#0B0718] transition-all cursor-pointer disabled:opacity-50"
               >
                 {q}
               </button>
@@ -360,10 +350,10 @@ export function PublicLiveAgent({
               e.preventDefault();
               void sendMessage(input);
             }}
-            className="p-4 sm:p-5 border-t border-[rgba(186,214,255,0.12)] bg-[rgba(4,8,16,0.85)] flex items-center gap-3"
+            className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#010104]/98 flex items-center gap-3"
           >
-            <div className="flex-1 h-12 rounded-full bg-[#0A1222] border border-[rgba(186,214,255,0.16)] focus-within:border-[#22E6FF]/60 px-4 flex items-center gap-2.5 transition-colors">
-              <MessageSquare className="w-4 h-4 text-[#5C6E8A] shrink-0" />
+            <div className="flex-1 h-12 rounded-xl bg-[#030208] border border-white/[0.10] focus-within:border-[#A855F7]/55 px-4 flex items-center gap-2.5 transition-colors">
+              <MessageSquare className="w-4 h-4 text-[#6F627A] shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -380,14 +370,14 @@ export function PublicLiveAgent({
                 }}
                 placeholder="Ask anything about ORVENTRA AI..."
                 maxLength={1600}
-                className="flex-1 bg-transparent text-xs sm:text-sm text-[#F2F7FF] placeholder-[#5C6E8A] focus:outline-none"
+                className="flex-1 bg-transparent text-xs sm:text-sm text-[#F0EBEB] placeholder-[#6F627A] focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send message"
-              className="h-12 px-5 rounded-full bg-white text-[#050811] hover:bg-[#EAF8FF] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shrink-0 disabled:opacity-40 cursor-pointer shadow-[0_8px_24px_-10px_rgba(255,255,255,0.45)] transition-colors"
+              className="h-12 px-5 rounded-full ov-accent-btn text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shrink-0 disabled:opacity-40 cursor-pointer"
             >
               <span>Send</span>
               <Send className="w-3.5 h-3.5" />

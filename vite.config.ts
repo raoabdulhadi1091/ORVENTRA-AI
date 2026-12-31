@@ -39,6 +39,8 @@ export default defineConfig(() => {
         'react/jsx-dev-runtime',
         'lucide-react',
         'framer-motion',
+        'gsap',
+        'gsap/ScrollTrigger',
         'recharts',
         'firebase/app',
         'firebase/auth',
@@ -49,6 +51,7 @@ export default defineConfig(() => {
         'xlsx',
         'three',
         'three/examples/jsm/environments/RoomEnvironment.js',
+        'zod',
       ],
     },
     resolve: {

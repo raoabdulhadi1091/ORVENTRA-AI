@@ -155,7 +155,7 @@ export function SettingsView({
               type="checkbox"
               checked={notificationsEnabled}
               onChange={(e) => setNotificationsEnabled(e.target.checked)}
-              className="accent-[#38BDF8]"
+              className="accent-[#A855F7]"
             />
           </label>
           <label className="p-3.5 rounded-xl bg-[var(--ov-bg-secondary)] border border-[var(--ov-border)] flex items-center justify-between cursor-pointer">
@@ -164,7 +164,7 @@ export function SettingsView({
               type="checkbox"
               checked={reducedMotion}
               onChange={(e) => setReducedMotion(e.target.checked)}
-              className="accent-[#38BDF8]"
+              className="accent-[#A855F7]"
             />
           </label>
         </div>
@@ -172,7 +172,7 @@ export function SettingsView({
         <button
           type="submit"
           disabled={savingProfile}
-          className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+          className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
         >
           <Save className="w-4 h-4" />
           {savingProfile ? 'Saving...' : 'Save Preferences'}
@@ -276,7 +276,7 @@ export function SettingsView({
                   type="checkbox"
                   checked={enabled}
                   onChange={(e) => void onToggleAgent(d.id, e.target.checked)}
-                  className="accent-[#38BDF8] shrink-0"
+                  className="accent-[#A855F7] shrink-0"
                 />
               </label>
             );

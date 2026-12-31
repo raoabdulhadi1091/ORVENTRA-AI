@@ -55,7 +55,7 @@ export function HeroIntelligenceStructure3D({ className = '' }: { className?: st
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x020408, 0.048);
+    scene.fog = new THREE.FogExp2(0x05040a, 0.052);
 
     let envTarget: THREE.WebGLRenderTarget | null = null;
     try {
@@ -80,112 +80,112 @@ export function HeroIntelligenceStructure3D({ className = '' }: { className?: st
       return g;
     };
 
-    // Subtle atmospheric lighting rig: icy cyan, turquoise, electric blue, soft violet
-    scene.add(new THREE.HemisphereLight(0x9eeeff, 0x090d1f, 0.9));
+    // Warm Obsidian Royal lighting rig: champagne gold, antique bronze, royal plum
+    scene.add(new THREE.HemisphereLight(0xc4b5fd, 0x0b0814, 0.85));
 
-    const keyLight = new THREE.DirectionalLight(0xeef6ff, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xf0ebeb, 1.5);
     keyLight.position.set(5, 6, 6);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.PointLight(0x22e6ff, 18, 20, 1.6);
-    cyanRim.position.set(-4.2, 2.2, 1.5);
-    scene.add(cyanRim);
+    const bronzeRim = new THREE.PointLight(0x7c3aed, 16, 20, 1.6);
+    bronzeRim.position.set(-4.2, 2.2, 1.5);
+    scene.add(bronzeRim);
 
-    const violetRim = new THREE.PointLight(0x7c6bff, 16, 20, 1.6);
-    violetRim.position.set(4.5, -1.6, 1.0);
-    scene.add(violetRim);
+    const plumRim = new THREE.PointLight(0x6e4766, 14, 20, 1.6);
+    plumRim.position.set(4.5, -1.6, 1.0);
+    scene.add(plumRim);
 
-    const tealGlow = new THREE.PointLight(0x2ee5a8, 9, 14, 1.8);
-    tealGlow.position.set(0, 2.8, -2.5);
-    scene.add(tealGlow);
+    const champagneGlow = new THREE.PointLight(0xc4b5fd, 7, 14, 1.8);
+    champagneGlow.position.set(0, 2.8, -2.5);
+    scene.add(champagneGlow);
 
     // Materials with varied roughness/metalness for crisp architectural depth
     const glassShellMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0c1a30,
-      metalness: 0.12,
-      roughness: isSoftwareGl ? 0.24 : 0.1,
-      transmission: isSoftwareGl ? 0 : 0.65,
+      color: 0x120d22,
+      metalness: 0.16,
+      roughness: isSoftwareGl ? 0.28 : 0.14,
+      transmission: isSoftwareGl ? 0 : 0.58,
       transparent: true,
-      opacity: isSoftwareGl ? 0.22 : 0.36,
+      opacity: isSoftwareGl ? 0.20 : 0.30,
       ior: 1.52,
       thickness: 0.9,
-      attenuationColor: new THREE.Color(0x22e6ff),
-      envMapIntensity: 1.25,
+      attenuationColor: new THREE.Color(0x7c3aed),
+      envMapIntensity: 1.1,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
 
     const brushedAlloyMat = new THREE.MeshPhysicalMaterial({
-      color: 0xc2d8f2,
-      metalness: 0.95,
-      roughness: 0.22,
-      clearcoat: 0.5,
-      envMapIntensity: 1.4,
+      color: 0xc4b5fd,
+      metalness: 0.92,
+      roughness: 0.24,
+      clearcoat: 0.45,
+      envMapIntensity: 1.3,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.48,
     });
 
     const darkTitaniumMat = new THREE.MeshPhysicalMaterial({
-      color: 0x162238,
+      color: 0x241a20,
       metalness: 0.88,
       roughness: 0.38,
-      envMapIntensity: 1.2,
+      envMapIntensity: 1.1,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.65,
     });
 
     const edgeCyanMat = new THREE.LineBasicMaterial({
-      color: 0x22e6ff,
+      color: 0x7c3aed,
+      transparent: true,
+      opacity: 0.24,
+    });
+
+    const edgeVioletMat = new THREE.LineBasicMaterial({
+      color: 0x7b5672,
+      transparent: true,
+      opacity: 0.20,
+    });
+
+    const edgeBlueMat = new THREE.LineBasicMaterial({
+      color: 0xc4b5fd,
+      transparent: true,
+      opacity: 0.14,
+    });
+
+    const ringCyanMat = new THREE.MeshStandardMaterial({
+      color: 0x7c3aed,
+      emissive: new THREE.Color(0x7c3aed),
+      emissiveIntensity: 0.55,
+      metalness: 0.88,
+      roughness: 0.26,
+      transparent: true,
+      opacity: 0.38,
+    });
+
+    const ringVioletMat = new THREE.MeshStandardMaterial({
+      color: 0x6e4766,
+      emissive: new THREE.Color(0x4f1be2),
+      emissiveIntensity: 0.5,
+      metalness: 0.84,
+      roughness: 0.32,
+      transparent: true,
+      opacity: 0.34,
+    });
+
+    const ringTealMat = new THREE.MeshStandardMaterial({
+      color: 0xc4b5fd,
+      emissive: new THREE.Color(0xa855f7),
+      emissiveIntensity: 0.38,
+      metalness: 0.9,
+      roughness: 0.28,
       transparent: true,
       opacity: 0.26,
     });
 
-    const edgeVioletMat = new THREE.LineBasicMaterial({
-      color: 0x7c6bff,
-      transparent: true,
-      opacity: 0.22,
-    });
-
-    const edgeBlueMat = new THREE.LineBasicMaterial({
-      color: 0x3b82f6,
-      transparent: true,
-      opacity: 0.16,
-    });
-
-    const ringCyanMat = new THREE.MeshStandardMaterial({
-      color: 0x22e6ff,
-      emissive: new THREE.Color(0x22e6ff),
-      emissiveIntensity: 0.75,
-      metalness: 0.85,
-      roughness: 0.25,
-      transparent: true,
-      opacity: 0.42,
-    });
-
-    const ringVioletMat = new THREE.MeshStandardMaterial({
-      color: 0x8b7bff,
-      emissive: new THREE.Color(0x7c6bff),
-      emissiveIntensity: 0.6,
-      metalness: 0.82,
-      roughness: 0.3,
-      transparent: true,
-      opacity: 0.36,
-    });
-
-    const ringTealMat = new THREE.MeshStandardMaterial({
-      color: 0x2ee5a8,
-      emissive: new THREE.Color(0x2ee5a8),
-      emissiveIntensity: 0.55,
-      metalness: 0.88,
-      roughness: 0.28,
-      transparent: true,
-      opacity: 0.3,
-    });
-
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+      color: 0xf0ebeb,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.72,
     });
 
     materials.push(
@@ -274,7 +274,7 @@ export function HeroIntelligenceStructure3D({ className = '' }: { className?: st
     const instancedParticles = new THREE.InstancedMesh(pGeo, nodeMat, particleCount);
     instancedParticles.frustumCulled = false;
 
-    const paletteHex = [0x22e6ff, 0x2ee5a8, 0x60a5fa, 0xa78bfa, 0xf2f7ff];
+    const paletteHex = [0x7c3aed, 0xc4b5fd, 0x8c6381, 0xa855f7, 0xf0ebeb];
     const seeds = Array.from({ length: particleCount }, (_, i) => {
       const radius = 2.6 + ((i * 73) % 100) * 0.048;
       const theta = (i / particleCount) * Math.PI * 2 + ((i * 37) % 17) * 0.14;

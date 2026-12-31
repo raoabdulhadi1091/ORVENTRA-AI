@@ -186,7 +186,7 @@ export function DataIntelligenceView({
       ? Object.keys(stats.numericSampleChart[0]).filter((k) => k !== 'label')
       : [];
 
-  const lineColors = ['#38BDF8', '#438DFF', '#34D399'];
+  const lineColors = ['#A855F7', '#C4B5FD', '#7DD99A'];
 
   return (
     <div className="space-y-6">
@@ -285,7 +285,7 @@ export function DataIntelligenceView({
             type="button"
             disabled={loading || rows.length === 0}
             onClick={() => void runAnalysis()}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <BarChart3 className="w-4 h-4" />}
             {loading ? 'Analyzing...' : 'Analyze Dataset'}
@@ -298,15 +298,15 @@ export function DataIntelligenceView({
               Server Cleaning:
             </span>
             <label className="inline-flex items-center gap-1.5 text-[var(--ov-text-muted)] cursor-pointer">
-              <input type="checkbox" checked={trimStrings} onChange={(e) => setTrimStrings(e.target.checked)} className="accent-[#38BDF8]" />
+              <input type="checkbox" checked={trimStrings} onChange={(e) => setTrimStrings(e.target.checked)} className="accent-[#A855F7]" />
               Trim text
             </label>
             <label className="inline-flex items-center gap-1.5 text-[var(--ov-text-muted)] cursor-pointer">
-              <input type="checkbox" checked={dropEmptyRows} onChange={(e) => setDropEmptyRows(e.target.checked)} className="accent-[#38BDF8]" />
+              <input type="checkbox" checked={dropEmptyRows} onChange={(e) => setDropEmptyRows(e.target.checked)} className="accent-[#A855F7]" />
               Drop empty
             </label>
             <label className="inline-flex items-center gap-1.5 text-[var(--ov-text-muted)] cursor-pointer">
-              <input type="checkbox" checked={removeDuplicates} onChange={(e) => setRemoveDuplicates(e.target.checked)} className="accent-[#38BDF8]" />
+              <input type="checkbox" checked={removeDuplicates} onChange={(e) => setRemoveDuplicates(e.target.checked)} className="accent-[#A855F7]" />
               Deduplicate
             </label>
             <select
@@ -331,7 +331,7 @@ export function DataIntelligenceView({
         )}
 
         {cleanSummary && (
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200">
+          <div className="p-3 rounded-xl bg-[#7DD99A]/12 border border-[#7DD99A]/35 text-xs text-[#CFF5DA]">
             {cleanSummary}
           </div>
         )}
@@ -428,12 +428,12 @@ export function DataIntelligenceView({
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={stats.numericSampleChart}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(130,145,165,0.16)" />
-                      <XAxis dataKey="label" tick={{ fill: '#8291A5', fontSize: 10 }} />
-                      <YAxis tick={{ fill: '#8291A5', fontSize: 10 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(158,144,168,0.16)" />
+                      <XAxis dataKey="label" tick={{ fill: '#9E90A8', fontSize: 10 }} />
+                      <YAxis tick={{ fill: '#9E90A8', fontSize: 10 }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0D1622',
+                          backgroundColor: '#0B0814',
                           border: '1px solid rgba(255,255,255,0.1)',
                           borderRadius: '10px',
                           fontSize: '12px',

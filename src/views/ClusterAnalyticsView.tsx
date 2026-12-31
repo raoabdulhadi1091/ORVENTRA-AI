@@ -17,12 +17,12 @@ import { DeptIcon } from '../components/DeptIcon';
 import { CountUpMetric, OV_SPRING, SpotlightCard } from '../components/MotionSystem';
 
 export const AGENT_CLUSTERS = [
-  { id: 'research', label: 'Research', color: '#22E6FF', depts: ['research', 'opportunities', 'business'] },
-  { id: 'planning', label: 'Planning', color: '#3B82F6', depts: ['command', 'projects', 'finance'] },
-  { id: 'data', label: 'Data Intelligence', color: '#38BDF8', depts: ['data', 'documents', 'vision'] },
-  { id: 'development', label: 'Development', color: '#7C6BFF', depts: ['engineering', 'security'] },
-  { id: 'automation', label: 'Automation', color: '#2EE5A8', depts: ['automation', 'marketing', 'knowledge'] },
-  { id: 'verification', label: 'Verification', color: '#FBBF24', depts: ['quality'] },
+  { id: 'research', label: 'Research', color: '#A855F7', depts: ['research', 'opportunities', 'business'] },
+  { id: 'planning', label: 'Planning', color: '#C4B5FD', depts: ['command', 'projects', 'finance'] },
+  { id: 'data', label: 'Data Intelligence', color: '#A855F7', depts: ['data', 'documents', 'vision'] },
+  { id: 'development', label: 'Development', color: '#7C3AED', depts: ['engineering', 'security'] },
+  { id: 'automation', label: 'Automation', color: '#7DD99A', depts: ['automation', 'marketing', 'knowledge'] },
+  { id: 'verification', label: 'Verification', color: '#E8B464', depts: ['quality'] },
 ] as const;
 
 export function ClusterAnalyticsView({
@@ -90,7 +90,7 @@ export function ClusterAnalyticsView({
       return {
         dept: d,
         clusterLabel: cluster?.label ?? 'Core',
-        clusterColor: cluster?.color ?? '#38BDF8',
+        clusterColor: cluster?.color ?? '#A855F7',
         enabled: agentConfigs[d.id]?.enabled !== false,
         tasks: s.total,
         completed: s.completed,
@@ -111,10 +111,10 @@ export function ClusterAnalyticsView({
       {/* Cluster KPI strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Active Clusters', value: AGENT_CLUSTERS.length, sub: '6 functional domains', accent: '#22E6FF', glow: 'rgba(34,230,255,0.16)' },
-          { label: 'Total Executed Tasks', value: totalTasks, sub: 'Across all missions', accent: '#3B82F6', glow: 'rgba(59,130,246,0.16)' },
-          { label: 'Completed Tasks', value: completedTasks, sub: 'Verified deliverables', accent: '#2EE5A8', glow: 'rgba(46,229,168,0.16)' },
-          { label: 'Failed Tasks', value: failedTasks, sub: 'Require retry or review', accent: '#FB7185', glow: 'rgba(251,113,133,0.16)' },
+          { label: 'Active Clusters', value: AGENT_CLUSTERS.length, sub: '6 functional domains', accent: '#A855F7', glow: 'rgba(124,58,237,0.16)' },
+          { label: 'Total Executed Tasks', value: totalTasks, sub: 'Across all missions', accent: '#C4B5FD', glow: 'rgba(124,58,237,0.16)' },
+          { label: 'Completed Tasks', value: completedTasks, sub: 'Verified deliverables', accent: '#7DD99A', glow: 'rgba(125,217,154,0.16)' },
+          { label: 'Failed Tasks', value: failedTasks, sub: 'Require retry or review', accent: '#E67D84', glow: 'rgba(230,125,132,0.16)' },
         ].map((item) => (
           <SpotlightCard
             key={item.label}
@@ -151,18 +151,18 @@ export function ClusterAnalyticsView({
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics.clusters} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 179, 235,0.08)" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: '#9E90A8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fill: '#9E90A8', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  cursor={{ fill: 'rgba(34, 230, 255, 0.05)' }}
+                  cursor={{ fill: 'rgba(124,58,237, 0.05)' }}
                   contentStyle={{
-                    backgroundColor: 'rgba(6, 10, 19, 0.92)',
+                    backgroundColor: 'rgba(5,4,10, 0.92)',
                     backdropFilter: 'blur(16px)',
-                    border: '1px solid rgba(34, 230, 255, 0.28)',
+                    border: '1px solid rgba(124,58,237, 0.28)',
                     borderRadius: '12px',
                     fontSize: '12px',
-                    color: '#F2F7FF',
+                    color: '#F0EBEB',
                     boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55)',
                   }}
                 />
@@ -243,7 +243,7 @@ export function ClusterAnalyticsView({
                       <DeptIcon
                         name={row.dept.iconName}
                         className="w-4 h-4 shrink-0"
-                        style={{ color: row.enabled ? row.clusterColor : '#64748B' }}
+                        style={{ color: row.enabled ? row.clusterColor : '#6F627A' }}
                       />
                       <span className="font-medium text-[var(--ov-text)]">{row.dept.name}</span>
                     </div>

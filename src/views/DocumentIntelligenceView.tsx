@@ -213,7 +213,7 @@ export function DocumentIntelligenceView({
             type="button"
             disabled={loading || attachments.length === 0}
             onClick={() => void runAnalysis()}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#22D3EE] to-[#6366F1] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 ml-auto"
+            className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-[#05040A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 ml-auto"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
             {loading ? 'Processing...' : 'Process Documents'}

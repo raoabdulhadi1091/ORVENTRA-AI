@@ -104,8 +104,8 @@ export function ApprovalCenterView({
               >
                 <SpotlightCard
                   maxTilt={2.5}
-                  glowColor="rgba(251, 191, 36, 0.12)"
-                  borderGlow="rgba(251, 191, 36, 0.55)"
+                  glowColor="rgba(232,180,100, 0.12)"
+                  borderGlow="rgba(232,180,100, 0.55)"
                   className="rounded-2xl bg-[var(--ov-surface)] border border-[var(--ov-warning)]/35 p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
@@ -132,7 +132,7 @@ export function ApprovalCenterView({
                         whileTap={{ scale: 0.96 }}
                         disabled={busyId === mission.id}
                         onClick={() => onOpenMission(mission.id)}
-                        className="group h-9 px-4 rounded-lg bg-[var(--ov-emerald)] text-[#04120C] text-xs font-semibold inline-flex items-center gap-1.5 shadow-[0_0_22px_-8px_rgba(52,211,153,0.65)] disabled:opacity-55 cursor-pointer"
+                        className="group h-9 px-4 rounded-lg bg-[var(--ov-emerald)] text-[#05040A] text-xs font-semibold inline-flex items-center gap-1.5 shadow-[0_0_22px_-8px_rgba(125,217,154,0.65)] disabled:opacity-55 cursor-pointer"
                       >
                         <Check className="w-3.5 h-3.5" />
                         Review &amp; Approve
